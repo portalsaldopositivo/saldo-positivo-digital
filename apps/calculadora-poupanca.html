@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b45">
+<title>Calculadora de Poupança | Saldo Positivo</title>
+<style>
+:root{
+  --green:#075b45;
+  --green2:#0b8063;
+  --gold:#d6ad55;
+  --cream:#f7f6f0;
+  --text:#24332d;
+  --muted:#68756e;
+  --white:#fff;
+  --border:#e4e9e3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.55;
+}
+header{
+  background:linear-gradient(120deg,#064b3b,#0b8063);
+  color:white;
+  padding:22px 16px 30px;
+}
+.top{
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.brand{font-size:18px;font-weight:800;letter-spacing:.2px}
+.brand span{color:#f0ce7b}
+.back{
+  color:white;
+  text-decoration:none;
+  border:1px solid #ffffff66;
+  border-radius:30px;
+  padding:8px 13px;
+  font-size:13px;
+}
+.hero{
+  max-width:1000px;
+  margin:25px auto 0;
+}
+.hero small{
+  color:#f0ce7b;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+.hero h1{font-size:clamp(27px,5vw,39px);margin:8px 0}
+.hero p{max-width:650px;color:#e4f0e9;margin:0}
+main{max-width:1000px;margin:25px auto;padding:0 14px 45px}
+.intro{
+  background:white;
+  padding:17px 19px;
+  border-radius:14px;
+  border-left:4px solid var(--gold);
+  margin-bottom:20px;
+  box-shadow:0 3px 15px #12331b08;
+}
+.intro strong{color:var(--green)}
+.layout{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:20px;
+  align-items:start;
+}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:22px;
+  box-shadow:0 5px 20px #12331b08;
+}
+.panel h2{font-size:20px;color:var(--green);margin:0 0 5px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 20px}
+.field{margin-bottom:16px}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+input,select{
+  width:100%;
+  padding:13px 12px;
+  border:1px solid #d9e1da;
+  border-radius:10px;
+  font-size:16px;
+  color:var(--text);
+  background:#fff;
+  outline:none;
+}
+input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #0b80631b}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+button{
+  border:0;
+  cursor:pointer;
+  border-radius:10px;
+  padding:13px 17px;
+  font-size:14px;
+  font-weight:700;
+}
+.primary{background:var(--green);color:white;width:100%}
+.primary:hover{background:var(--green2)}
+.secondary{background:#edf4ef;color:var(--green)}
+.gold{background:#f4e8c9;color:#684d13}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.error{
+  display:none;
+  color:#a52e2e;
+  background:#fff0ef;
+  padding:10px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:12px;
+}
+.results{display:none}
+.result-top{
+  background:linear-gradient(135deg,#075b45,#0b8063);
+  color:white;
+  border-radius:13px;
+  padding:18px;
+  margin:16px 0;
+}
+.result-top small{color:#d9eee4}
+.result-top strong{display:block;font-size:30px;margin-top:3px}
+.progress{
+  height:10px;
+  background:#ffffff40;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:13px;
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:#f0ce7b;
+  border-radius:20px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.stat{
+  background:#f7f9f6;
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:11px;
+  min-width:0;
+}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;color:var(--green);font-size:18px;overflow-wrap:anywhere;margin-top:4px}
+.plan{
+  background:#fff9e9;
+  border:1px solid #f0dfb4;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+}
+.plan h3{font-size:15px;color:#70531b;margin:0 0 7px}
+.plan p{font-size:13px;margin:0;color:#5f563f}
+.note{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:15px;
+}
+footer{
+  text-align:center;
+  padding:22px 15px;
+  color:var(--muted);
+  font-size:12px;
+}
+footer strong{color:var(--green)}
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr}
+  .panel{padding:18px}
+  .hero{margin-top:20px}
+}
+@media print{
+  body{background:white}
+  header,.intro,.form-panel,.actions,footer,.back{display:none!important}
+  main{margin:0;padding:0}
+  .layout{display:block}
+  .panel{border:0;box-shadow:none;padding:0}
+  .results{display:block!important}
+  .result-top{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .stat,.plan{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">SALDO <span>POSITIVO</span></div>
+    <a class="back" href="../#aplicacoes">← Voltar ao portal</a>
+  </div>
+  <div class="hero">
+    <small>FERRAMENTA GRATUITA</small>
+    <h1>Calculadora de Poupança</h1>
+    <p>Transforma os teus objetivos em planos de poupança. Descobre quanto precisas de guardar por dia, semana ou mês.</p>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <strong>Pequenos passos constroem grandes conquistas.</strong>
+    Define uma meta, escolhe a tua moeda e descobre como organizar a tua poupança.
+  </div>
+
+  <div class="layout">
+    <section class="panel form-panel">
+      <h2>Define o teu objetivo</h2>
+      <p class="sub">Preenche os dados para calcular o teu plano.</p>
+
+      <div id="error" class="error"></div>
+
+      <div class="field">
+        <label for="goal">Quanto pretendes poupar?</label>
+        <input id="goal" type="number" min="0" step="any" placeholder="Ex.: 500000">
+      </div>
+
+      <div class="field">
+        <label for="currency">Escolhe a moeda</label>
+        <select id="currency">
+          <optgroup label="África">
+            <option value="AOA" selected>Kwanza angolano (AOA) – Kz</option>
+            <option value="MZN">Metical moçambicano (MZN)</option>
+            <option value="CVE">Escudo cabo-verdiano (CVE)</option>
+            <option value="XAF">Franco CFA da África Central (XAF)</option>
+            <option value="XOF">Franco CFA da África Ocidental (XOF)</option>
+            <option value="ZAR">Rand sul-africano (ZAR)</option>
+            <option value="NGN">Naira nigeriana (NGN)</option>
+            <option value="GHS">Cedi ganês (GHS)</option>
+            <option value="KES">Xelim queniano (KES)</option>
+            <option value="EGP">Libra egípcia (EGP)</option>
+            <option value="MAD">Dirham marroquino (MAD)</option>
+          </optgroup>
+          <optgroup label="América">
+            <option value="USD">Dólar americano (USD)</option>
+            <option value="BRL">Real brasileiro (BRL)</option>
+            <option value="CAD">Dólar canadiano (CAD)</option>
+            <option value="MXN">Peso mexicano (MXN)</option>
+            <option value="ARS">Peso argentino (ARS)</option>
+            <option value="CLP">Peso chileno (CLP)</option>
+            <option value="COP">Peso colombiano (COP)</option>
+            <option value="PEN">Sol peruano (PEN)</option>
+          </optgroup>
+          <optgroup label="Europa">
+            <option value="EUR">Euro (EUR)</option>
+            <option value="GBP">Libra esterlina (GBP)</option>
+            <option value="CHF">Franco suíço (CHF)</option>
+            <option value="SEK">Coroa sueca (SEK)</option>
+            <option value="NOK">Coroa norueguesa (NOK)</option>
+            <option value="DKK">Coroa dinamarquesa (DKK)</option>
+            <option value="PLN">Zloty polaco (PLN)</option>
+            <option value="CZK">Coroa checa (CZK)</option>
+            <option value="RON">Leu romeno (RON)</option>
+          </optgroup>
+          <optgroup label="Ásia e Médio Oriente">
+            <option value="AED">Dirham dos Emirados (AED)</option>
+            <option value="SAR">Riyal saudita (SAR)</option>
+            <option value="INR">Rupia indiana (INR)</option>
+            <option value="JPY">Iene japonês (JPY)</option>
+            <option value="CNY">Yuan chinês (CNY)</option>
+            <option value="KRW">Won sul-coreano (KRW)</option>
+            <option value="TRY">Lira turca (TRY)</option>
+            <option value="SGD">Dólar de Singapura (SGD)</option>
+          </optgroup>
+          <optgroup label="Oceânia">
+            <option value="AUD">Dólar australiano (AUD)</option>
+            <option value="NZD">Dólar neozelandês (NZD)</option>
+          </optgroup>
+        </select>
+        <div class="hint">Todos os resultados serão apresentados na moeda selecionada.</div>
+      </div>
+
+      <div class="field">
+        <label for="saved">Quanto já tens poupado?</label>
+        <input id="saved" type="number" min="0" step="any" placeholder="Ex.: 50000" value="0">
+      </div>
+
+      <div class="field">
+        <label for="deadline">Até quando queres atingir a meta?</label>
+        <input id="deadline" type="date">
+      </div>
+
+      <button class="primary" id="calculate">Calcular o meu plano</button>
+      <p class="note">Não precisas de criar uma conta. Os valores são calculados no teu dispositivo.</p>
+    </section>
+
+    <section class="panel">
+      <h2>O teu plano de poupança</h2>
+      <p class="sub">Os resultados aparecerão aqui depois do cálculo.</p>
+
+      <div id="empty">
+        <div style="text-align:center;padding:35px 10px;color:#7a887f">
+          <div style="font-size:45px;margin-bottom:10px">🎯</div>
+          <strong style="color:#075b45">A tua meta começa aqui</strong>
+          <p style="font-size:13px">Preenche os campos e toca em “Calcular o meu plano”.</p>
+        </div>
+      </div>
+
+      <div class="results" id="results">
+        <div class="result-top">
+          <small>Progresso da tua meta</small>
+          <strong id="percent">0%</strong>
+          <div class="progress"><span id="progressBar"></span></div>
+          <small id="progressText">Ainda não começaste.</small>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <small>Valor da meta</small>
+            <strong id="outGoal">—</strong>
+          </div>
+          <div class="stat">
+            <small>Já poupado</small>
+            <strong id="outSaved">—</strong>
+          </div>
+          <div class="stat">
+            <small>Falta poupar</small>
+            <strong id="outRemaining">—</strong>
+          </div>
+          <div class="stat">
+            <small>Dias disponíveis</small>
+            <strong id="outDays">—</strong>
+          </div>
+          <div class="stat">
+            <small>Por dia</small>
+            <strong id="outDaily">—</strong>
+          </div>
+          <div class="stat">
+            <small>Por semana</small>
+            <strong id="outWeekly">—</strong>
+          </div>
+          <div class="stat">
+            <small>Por mês</small>
+            <strong id="outMonthly">—</strong>
+          </div>
+          <div class="stat">
+            <small>Data da meta</small>
+            <strong id="outDate">—</strong>
+          </div>
+        </div>
+
+        <div class="plan">
+          <h3>O teu plano personalizado</h3>
+          <p id="advice"></p>
+        </div>
+
+        <div class="actions">
+          <button class="gold" id="print">Guardar relatório em PDF</button>
+          <button class="secondary" id="reset">Novo cálculo</button>
+        </div>
+
+        <p class="note">Este plano é uma estimativa matemática. Não inclui juros, rendimentos ou inflação.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <strong>Saldo Positivo Digital</strong><br>
+  Ferramentas simples para decisões financeiras mais conscientes.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const currencyNames = {
+  AOA:"kwanzas", MZN:"meticais", CVE:"escudos cabo-verdianos",
+  XAF:"francos CFA", XOF:"francos CFA", ZAR:"rands",
+  NGN:"nairas", GHS:"cedis", KES:"xelins quenianos",
+  EGP:"libras egípcias", MAD:"dirhams marroquinos",
+  USD:"dólares americanos", BRL:"reais", CAD:"dólares canadianos",
+  MXN:"pesos mexicanos", ARS:"pesos argentinos", CLP:"pesos chilenos",
+  COP:"pesos colombianos", PEN:"soles", EUR:"euros",
+  GBP:"libras esterlinas", CHF:"francos suíços", SEK:"coroas suecas",
+  NOK:"coroas norueguesas", DKK:"coroas dinamarquesas",
+  PLN:"zlotys", CZK:"coroas checas", RON:"leus romenos",
+  AED:"dirhams", SAR:"riyal sauditas", INR:"rupias indianas",
+  JPY:"ienes", CNY:"yuans", KRW:"wons", TRY:"liras turcas",
+  SGD:"dólares de Singapura", AUD:"dólares australianos",
+  NZD:"dólares neozelandeses"
+};
+
+function money(value, code){
+  if(code === "AOA"){
+    return new Intl.NumberFormat("pt-PT",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    }).format(value) + " Kz";
+  }
+  try{
+    return new Intl.NumberFormat("pt-PT",{
+      style:"currency",
+      currency:code,
+      maximumFractionDigits:2
+    }).format(value);
+  }catch(e){
+    return new Intl.NumberFormat("pt-PT",{maximumFractionDigits:2}).format(value)+" "+code;
+  }
+}
+
+function localDateString(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function showError(message){
+  $("error").textContent=message;
+  $("error").style.display="block";
+}
+
+function calculate(){
+  $("error").style.display="none";
+
+  const goal=Number($("goal").value);
+  const saved=Number($("saved").value);
+  const code=$("currency").value;
+  const dateValue=$("deadline").value;
+
+  if(!Number.isFinite(goal)||goal<=0){
+    showError("Introduz um valor de meta superior a zero.");
+    return;
+  }
+  if(!Number.isFinite(saved)||saved<0){
+    showError("Introduz um valor poupado válido.");
+    return;
+  }
+  if(saved>goal){
+    showError("O valor já poupado não pode ser superior à meta.");
+    return;
+  }
+  if(!dateValue){
+    showError("Escolhe a data em que pretendes atingir a meta.");
+    return;
+  }
+
+  const today=new Date();
+  today.setHours(0,0,0,0);
+  const deadline=new Date(dateValue+"T00:00:00");
+  const days=Math.ceil((deadline-today)/86400000);
+
+  if(days<=0){
+    showError("A data escolhida deve ser posterior a hoje.");
+    return;
+  }
+
+  const remaining=goal-saved;
+  const percent=(saved/goal)*100;
+  const daily=remaining/days;
+  const weekly=remaining/(days/7);
+  const monthly=remaining/(days/30.4375);
+
+  $("empty").style.display="none";
+  $("results").style.display="block";
+
+  $("percent").textContent=percent.toFixed(1).replace(".",",")+"%";
+  $("progressBar").style.width=Math.min(percent,100)+"%";
+  $("progressText").textContent=percent>=100
+    ?"Meta alcançada! Parabéns!"
+    :`Já alcançaste ${percent.toFixed(1).replace(".",",")}% do teu objetivo.`;
+
+  $("outGoal").textContent=money(goal,code);
+  $("outSaved").textContent=money(saved,code);
+  $("outRemaining").textContent=money(remaining,code);
+  $("outDays").textContent=days+" dias";
+  $("outDaily").textContent=money(daily,code);
+  $("outWeekly").textContent=money(weekly,code);
+  $("outMonthly").textContent=money(monthly,code);
+  $("outDate").textContent=deadline.toLocaleDateString("pt-PT");
+
+  const currencyName=currencyNames[code]||code;
+  let advice="";
+
+  if(remaining===0){
+    advice="Parabéns! Já atingiste a tua meta. Continua a desenvolver bons hábitos financeiros e define um novo objetivo.";
+  }else{
+    advice=`Para alcançares a tua meta, precisas de guardar aproximadamente ${money(daily,code)} por dia, ${money(weekly,code)} por semana ou ${money(monthly,code)} por mês. Organiza o teu orçamento e tenta reservar esse valor antes de fazer despesas não essenciais.`;
+  }
+
+  $("advice").textContent=advice;
+}
+
+$("calculate").addEventListener("click",calculate);
+
+$("print").addEventListener("click",()=>{
+  window.print();
+});
+
+$("reset").addEventListener("click",()=>{
+  $("goal").value="";
+  $("saved").value="0";
+  $("deadline").value="";
+  $("currency").value="AOA";
+  $("results").style.display="none";
+  $("empty").style.display="block";
+  $("error").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+$("deadline").min=localDateString(new Date());
+</script>
+</body>
+</html>
