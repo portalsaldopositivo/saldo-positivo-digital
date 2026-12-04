@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b43">
+<title>Centro de Descoberta Pessoal | Saldo Positivo</title>
+<style>
+:root{
+ --green:#075b43;--green2:#0b8060;--gold:#d5a943;
+ --cream:#f8f6ef;--ink:#20342c;--muted:#68766e;
+ --white:#fff;--line:#e7e9e3;--shadow:0 12px 35px #123b2512;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+button{font:inherit;cursor:pointer}
+.container{width:min(960px,92%);margin:auto}
+header{background:var(--green);color:white;padding:18px 0}
+.brand{font-weight:800;font-size:19px;letter-spacing:.3px}
+.brand span{color:#f1cf76}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.portal-link{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700}
+.portal-link:hover{background:#ffffff18}
+.hero{padding:45px 0 30px;text-align:center}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;
+ letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.15;
+ margin:12px 0;color:var(--green)}
+.hero p{max-width:650px;margin:14px auto;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+ margin:28px 0 40px}
+.card{background:white;border:1px solid var(--line);border-radius:19px;
+ padding:25px;box-shadow:var(--shadow)}
+.card-icon{font-size:34px}
+.card h2{font-size:21px;color:var(--green);margin:12px 0 7px}
+.card p{color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:10px;padding:13px 19px;
+ background:var(--green);color:white;font-weight:700}
+.btn:hover{background:var(--green2)}
+.btn.gold{background:var(--gold);color:#25372c}
+.btn.light{background:#edf3ee;color:var(--green)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.full{width:100%}
+.view{display:none;padding:24px 0 50px}
+.view.active{display:block}
+.panel{background:white;border:1px solid var(--line);
+ border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}
+.back{background:none;border:0;color:var(--green);font-weight:700;
+ padding:8px 0;margin-bottom:12px}
+h2.section-title{color:var(--green);font-size:25px;margin:5px 0}
+.muted{color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.category{background:#fff;border:1px solid var(--line);border-radius:12px;
+ padding:15px;text-align:left;color:var(--ink);font-weight:700}
+.category small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.category:hover{border-color:var(--gold);background:#fffdf7}
+.progress-head{display:flex;justify-content:space-between;gap:10px;
+ font-size:13px;color:var(--muted);margin:16px 0 8px}
+.progress{height:9px;background:#edf0eb;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--gold);transition:.25s}
+.tag{display:inline-block;background:#edf4ef;color:var(--green);
+ padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700}
+.question{font-size:clamp(19px,3vw,25px);line-height:1.4;margin:22px 0}
+.answers{display:grid;gap:10px}
+.answer{border:1px solid var(--line);background:white;border-radius:11px;
+ padding:14px;text-align:left;color:var(--ink)}
+.answer:hover{border-color:var(--green)}
+.answer.selected{background:#eaf4ee;border:2px solid var(--green);font-weight:700}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
+.result-top{text-align:center;padding:10px 0 20px}
+.result-icon{font-size:45px}
+.result-name{font-size:29px;color:var(--green);margin:8px 0}
+.score{display:inline-block;background:#fff5d9;color:#74530d;
+ padding:7px 15px;border-radius:30px;font-weight:800}
+.result-section{border-top:1px solid var(--line);padding:18px 0}
+.result-section h3{color:var(--green);margin:0 0 9px}
+.bar-row{margin:13px 0}
+.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.mini-track{height:9px;background:#edf0eb;border-radius:20px;margin-top:6px;overflow:hidden}
+.mini-fill{height:100%;background:var(--green2);border-radius:20px}
+.tip-list{padding-left:20px}
+.tip-list li{margin:8px 0}
+.notice{font-size:12px;color:var(--muted);background:#f6f7f3;
+ padding:13px;border-radius:10px;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0 35px}
+@media(max-width:650px){
+ .cards{grid-template-columns:1fr}
+ .category-grid{grid-template-columns:1fr}
+ .actions .btn{padding:12px 13px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="container brand-row"><div class="brand">SALDO <span>POSITIVO</span></div><a class="portal-link" href="../index.html">← Portal Digital</a></div>
+</header>
+
+<main class="container">
+<section id="home" class="view active">
+ <div class="hero">
+  <div class="eyebrow">Conhece-te. Organiza-te. Evolui.</div>
+  <h1>Centro de Descoberta Pessoal</h1>
+  <p>Descobre os teus hábitos financeiros e explora áreas profissionais que podem combinar com os teus interesses. Dois simuladores num só espaço.</p>
+ </div>
+
+ <div class="cards">
+  <article class="card">
+   <div class="card-icon">💰</div>
+   <h2>Perfil Financeiro</h2>
+   <p>Analisa os teus hábitos com dinheiro, a forma como poupas, planeias, gastas e organizas os teus objetivos.</p>
+   <p><strong>10 categorias · 20 perguntas por categoria</strong></p>
+   <button class="btn full" onclick="showView('financeStart')">Descobrir o meu perfil</button>
+  </article>
+  <article class="card">
+   <div class="card-icon">🧭</div>
+   <h2>Aptidão Profissional</h2>
+   <p>Explora os teus interesses, identifica áreas que despertam a tua curiosidade e conhece possibilidades profissionais.</p>
+   <p><strong>10 perguntas · 6 áreas de interesse</strong></p>
+   <button class="btn full" onclick="startCareer()">Explorar profissões</button>
+  </article>
+ </div>
+ <div class="notice">Este espaço tem finalidade educativa e de autoconhecimento. Os resultados são orientações gerais, não diagnósticos nem garantias de sucesso financeiro ou profissional.</div>
+</section>
+
+<section id="financeStart" class="view">
+ <button class="back" onclick="showView('home')">← Voltar ao início</button>
+ <div class="panel">
+  <div class="eyebrow">Avaliação financeira</div>
+  <h2 class="section-title">Escolhe o teu teste</h2>
+  <p class="muted">Podes fazer uma avaliação geral ou analisar uma categoria específica. Cada teste tem 20 perguntas.</p>
+  <button class="btn full" style="margin-top:15px" onclick="startFinance('geral')">Avaliação geral – 20 perguntas</button>
+  <h3 style="margin-top:28px;color:var(--green)">Testes por categoria</h3>
+  <div id="categoryGrid" class="category-grid"></div>
+ </div>
+</section>
+
+<section id="financeQuiz" class="view">
+ <button class="back" onclick="showView('financeStart')">← Sair do teste</button>
+ <div class="panel">
+  <div class="eyebrow" id="quizEyebrow">Perfil financeiro</div>
+  <h2 class="section-title" id="quizCategory">Avaliação</h2>
+  <div class="progress-head"><span id="progressText">Pergunta 1 de 20</span><span id="progressPercent">5%</span></div>
+  <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+  <span class="tag" id="quizTag">Hábitos financeiros</span>
+  <div class="question" id="questionText"></div>
+  <div id="answers" class="answers"></div>
+  <div class="actions">
+   <button id="prevBtn" class="btn light" onclick="prevQuestion()">Anterior</button>
+   <button id="nextBtn" class="btn" onclick="nextQuestion()" disabled>Seguinte</button>
+  </div>
+ </div>
+</section>
+
+<section id="financeResult" class="view">
+ <button class="back" onclick="showView('financeStart')">← Voltar aos testes</button>
+ <div class="panel">
+  <div class="result-top">
+   <div class="result-icon">💎</div>
+   <div class="eyebrow">O teu resultado</div>
+   <h2 id="profileName" class="result-name"></h2>
+   <span id="scoreChip" class="score"></span>
+   <p id="profileDesc" class="muted"></p>
+  </div>
+  <div class="result-section">
+   <h3>O que o resultado indica</h3>
+   <p id="strengthText"></p>
+   <p id="challengeText"></p>
+  </div>
+  <div class="result-section">
+   <h3>Recomendações para melhorar</h3>
+   <ul id="recommendations" class="tip-list"></ul>
+  </div>
+  <div class="result-section">
+   <h3>Resultado por categoria</h3>
+   <div id="profileBars"></div>
+  </div>
+  <div class="notice">A classificação representa uma leitura simplificada das respostas dadas. Não é uma avaliação psicológica nem uma certificação financeira.</div>
+  <div class="actions">
+   <button class="btn light" onclick="showView('financeStart')">Outro teste</button>
+   <button class="btn" onclick="shareFinance()">Partilhar resultado</button>
+  </div>
+ </div>
+</section>
+
+<section id="careerQuiz" class="view">
+ <button class="back" onclick="showView('home')">← Voltar ao início</button>
+ <div class="panel">
+  <div class="eyebrow">Exploração profissional</div>
+  <h2 class="section-title">Descobre os teus interesses</h2>
+  <div class="progress-head"><span id="careerProgressText">Pergunta 1 de 10</span><span id="careerProgressPercent">10%</span></div>
+  <div class="progress"><div id="careerProgressBar" class="progress-bar"></div></div>
+  <div class="question" id="careerQuestion"></div>
+  <div id="careerAnswers" class="answers"></div>
+  <div class="actions">
+   <button id="careerPrev" class="btn light" onclick="careerPrev()">Anterior</button>
+   <button id="careerNext" class="btn" onclick="careerNext()" disabled>Seguinte</button>
+  </div>
+ </div>
+</section>
+
+<section id="careerResult" class="view">
+ <button class="back" onclick="showView('home')">← Voltar ao início</button>
+ <div class="panel">
+  <div class="result-top">
+   <div class="result-icon">🧭</div>
+   <div class="eyebrow">As tuas áreas de interesse</div>
+   <h2 id="careerTopName" class="result-name"></h2>
+   <p id="careerTopDesc" class="muted"></p>
+  </div>
+  <div class="result-section">
+   <h3>Outras áreas que podem combinar contigo</h3>
+   <p id="careerSecond"></p>
+  </div>
+  <div class="result-section">
+   <h3>Distribuição das tuas respostas</h3>
+   <div id="careerBars"></div>
+  </div>
+  <div class="result-section">
+   <h3>Possibilidades profissionais</h3>
+   <ul id="careerJobs" class="tip-list"></ul>
+  </div>
+  <div class="result-section">
+   <h3>Competências que podes desenvolver</h3>
+   <ul id="careerSkills" class="tip-list"></ul>
+  </div>
+  <div class="result-section">
+   <h3>Um próximo passo</h3>
+   <p id="careerNextStep"></p>
+  </div>
+  <div class="notice">Este simulador identifica preferências e interesses, não mede capacidade profissional nem substitui orientação vocacional. Algumas profissões exigem formação, experiência, licença ou certificação específica.</div>
+  <div class="actions">
+   <button class="btn light" onclick="startCareer()">Repetir teste</button>
+   <button class="btn" onclick="shareCareer()">Partilhar resultado</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="container">© Saldo Positivo Digital · Educação financeira e desenvolvimento pessoal</footer>
+
+<script>
+(function(){
+"use strict";
+
+const categories=[
+"Gestão do dinheiro","Controlo de despesas","Compras e consumo",
+"Poupança","Emergências","Planeamento","Dívidas",
+"Objetivos financeiros","Conhecimento financeiro","Visão de futuro"
+];
+
+const questionBank={
+"Gestão do dinheiro":[
+"Costumas saber quanto dinheiro tens disponível antes de fazer despesas?",
+"Organizas o dinheiro que recebes de acordo com as tuas necessidades?",
+"Costumas acompanhar o dinheiro que entra e sai?",
+"Consegues distinguir despesas essenciais de despesas opcionais?",
+"Costumas pensar antes de assumir uma nova despesa?",
+"Reservas dinheiro para compromissos que já sabes que vão chegar?",
+"Evitas gastar todo o dinheiro assim que o recebes?",
+"Costumas rever a tua situação financeira ao longo do mês?",
+"Sabes identificar para onde vai a maior parte do teu dinheiro?",
+"Organizas as tuas despesas por prioridade?",
+"Consegues adaptar os teus gastos quando o rendimento diminui?",
+"Costumas guardar comprovativos ou registos de despesas importantes?",
+"Evitas comprometer dinheiro que já está destinado a outra finalidade?",
+"Costumas definir um limite para os teus gastos pessoais?",
+"Verificas se o dinheiro disponível chega até ao próximo rendimento?",
+"Consegues explicar de forma simples como organizas o teu dinheiro?",
+"Costumas reservar primeiro o dinheiro das necessidades básicas?",
+"Evitas tomar decisões financeiras importantes com pressa?",
+"Fazes uma revisão dos teus hábitos financeiros?",
+"Procuras melhorar a forma como administras o teu dinheiro?"
+],
+"Controlo de despesas":[
+"Registas as pequenas despesas do dia a dia?",
+"Verificas os preços antes de comprar produtos semelhantes?",
+"Costumas comparar os teus gastos com o orçamento disponível?",
+"Identificas despesas que podes reduzir sem prejudicar necessidades?",
+"Evitas comprar por impulso quando estás fora de casa?",
+"Costumas rever as despesas no fim da semana?",
+"Planeias as compras antes de sair de casa?",
+"Consegues manter os gastos dentro de um limite definido?",
+"Verificas se uma despesa é realmente necessária?",
+"Evitas acumular subscrições ou serviços que não utilizas?",
+"Costumas procurar alternativas mais económicas?",
+"Sabes quais são as despesas que mais pesam no teu orçamento?",
+"Evitas gastar dinheiro só porque está em promoção?",
+"Consegues reduzir gastos quando tens um objetivo importante?",
+"Costumas avaliar o custo total antes de contratar um serviço?",
+"Verificas taxas e custos adicionais antes de pagar?",
+"Evitas repetir compras de produtos que já tens?",
+"Planeias as despesas de alimentação e transporte?",
+"Consegues identificar desperdícios no teu orçamento?",
+"Costumas procurar formas realistas de economizar?"
+],
+"Compras e consumo":[
+"Fazes uma lista antes das compras importantes?",
+"Comparas qualidade e preço antes de escolher um produto?",
+"Evitas comprar apenas para acompanhar outras pessoas?",
+"Costumas esperar antes de fazer uma compra não essencial?",
+"Verificas se o produto corresponde realmente à tua necessidade?",
+"Evitas compras motivadas apenas por publicidade?",
+"Consideras a durabilidade antes de comprar?",
+"Costumas pesquisar alternativas antes de decidir?",
+"Evitas utilizar crédito para compras desnecessárias?",
+"Consegues dizer não a uma compra quando não cabe no orçamento?",
+"Verificas as condições de troca ou devolução?",
+"Evitas comprar produtos só porque estão em promoção?",
+"Costumas avaliar se vais utilizar o produto com frequência?",
+"Planeias as compras de maior valor com antecedência?",
+"Evitas fazer compras quando estás emocionalmente alterado?",
+"Consideras os custos de manutenção de um produto?",
+"Costumas comparar opiniões de consumidores antes de comprar?",
+"Evitas desperdiçar alimentos e outros produtos?",
+"Consegues diferenciar desejo momentâneo de necessidade?",
+"Refletes sobre o impacto das tuas escolhas de consumo?"
+],
+"Poupança":[
+"Reservas uma parte do dinheiro que recebes?",
+"Definiste um objetivo concreto para a tua poupança?",
+"Consegues poupar mesmo que seja uma quantia pequena?",
+"Guardas dinheiro antes de começar a gastar?",
+"Evitas utilizar a poupança para compras não essenciais?",
+"Costumas acompanhar a evolução do valor poupado?",
+"Adaptas o valor poupado quando o teu rendimento muda?",
+"Procuras formas seguras de guardar o teu dinheiro?",
+"Consegues manter o hábito de poupar durante vários meses?",
+"Separaste o dinheiro da poupança do dinheiro das despesas?",
+"Costumas definir prazos para os teus objetivos de poupança?",
+"Evitas desistir de poupar quando surge uma dificuldade?",
+"Procuras aumentar gradualmente o valor poupado?",
+"Consideras a poupança antes de assumir novos compromissos?",
+"Sabes para que finalidade estás a guardar dinheiro?",
+"Costumas rever o teu progresso de poupança?",
+"Evitas emprestar todo o dinheiro que conseguiste reservar?",
+"Consideras a poupança uma parte importante do orçamento?",
+"Procuras melhorar os teus métodos de poupança?",
+"Consegues manter uma rotina de poupança realista?"
+],
+"Emergências":[
+"Tens algum dinheiro reservado para situações inesperadas?",
+"Sabes quais despesas seriam prioritárias numa emergência?",
+"Consegues identificar riscos que podem afetar o teu orçamento?",
+"Evitas gastar a reserva de emergência em desejos pessoais?",
+"Consideras despesas médicas inesperadas no teu planeamento?",
+"Pensaste em como agir se perderes temporariamente o rendimento?",
+"Procuras aumentar gradualmente a tua reserva de segurança?",
+"Sabes onde está guardado o dinheiro destinado a emergências?",
+"Evitas depender exclusivamente de empréstimos em imprevistos?",
+"Costumas rever se a tua reserva continua adequada?",
+"Consideras reparações urgentes no teu planeamento?",
+"Consegues distinguir uma emergência de uma compra desejada?",
+"Procuras manter algum dinheiro acessível para imprevistos?",
+"Planeias como enfrentar uma redução temporária de rendimento?",
+"Evitas comprometer a tua reserva sem necessidade?",
+"Conheces pessoas ou serviços a quem recorrer numa dificuldade?",
+"Consideras a estabilidade financeira da tua família?",
+"Procuras reduzir riscos financeiros previsíveis?",
+"Sabes quais contas devem ser pagas primeiro numa crise?",
+"Estás a construir uma proteção financeira para imprevistos?"
+],
+"Planeamento":[
+"Costumas preparar um orçamento para o mês?",
+"Definiste prioridades financeiras para os próximos meses?",
+"Planeias despesas anuais com antecedência?",
+"Consideras os teus rendimentos antes de assumir compromissos?",
+"Costumas rever o orçamento quando a situação muda?",
+"Estabeleces prazos realistas para os teus objetivos?",
+"Organizas as contas de acordo com as datas de vencimento?",
+"Planeias despesas maiores antes de as realizar?",
+"Consideras diferentes cenários antes de uma decisão importante?",
+"Costumas preparar um plano para reduzir despesas?",
+"Evitas assumir compromissos financeiros sem avaliar o impacto?",
+"Divides objetivos grandes em pequenas etapas?",
+"Costumas acompanhar o progresso do teu plano?",
+"Consideras despesas futuras que ainda não chegaram?",
+"Planeias como utilizar rendimentos extras?",
+"Consegues ajustar o orçamento sem abandonar as prioridades?",
+"Definiste o que pretendes alcançar financeiramente?",
+"Costumas reservar tempo para organizar as finanças?",
+"Comparas os resultados reais com o orçamento planeado?",
+"Fazes alterações quando percebes que um plano não funciona?"
+],
+"Dívidas":[
+"Conheces o valor total das tuas dívidas, caso existam?",
+"Sabes as datas de pagamento das tuas prestações?",
+"Costumas pagar os compromissos dentro do prazo?",
+"Evitas contrair novas dívidas sem necessidade?",
+"Verificas os juros antes de aceitar um empréstimo?",
+"Consideras a tua capacidade de pagamento antes de pedir crédito?",
+"Procuras negociar condições quando tens dificuldades?",
+"Evitas utilizar um empréstimo para pagar despesas supérfluas?",
+"Conheces as consequências de atrasar pagamentos?",
+"Costumas organizar as dívidas por valor e urgência?",
+"Evitas assumir prestações que comprometem necessidades básicas?",
+"Procuras compreender o custo total de um financiamento?",
+"Costumas acompanhar os saldos em dívida?",
+"Evitas pedir dinheiro emprestado sem um plano de pagamento?",
+"Procuras reduzir gradualmente os valores em dívida?",
+"Verificas as condições de um contrato antes de aceitar?",
+"Evitas acumular vários créditos ao mesmo tempo?",
+"Consideras alternativas antes de recorrer a empréstimos?",
+"Procuras ajuda ou informação quando não compreendes uma dívida?",
+"Costumas incluir pagamentos de dívidas no teu orçamento?"
+],
+"Objetivos financeiros":[
+"Tens objetivos financeiros definidos para os próximos meses?",
+"Sabes quanto precisas de juntar para o teu principal objetivo?",
+"Estabeleces prazos para alcançar as tuas metas?",
+"Divides os objetivos grandes em etapas menores?",
+"Costumas acompanhar o progresso das tuas metas?",
+"Evitas abandonar um objetivo por causa de pequenas dificuldades?",
+"Definiste prioridades entre os teus diferentes objetivos?",
+"Consideras o teu rendimento ao estabelecer metas?",
+"Costumas rever os objetivos quando a realidade muda?",
+"Reservas dinheiro especificamente para uma meta?",
+"Consegues distinguir objetivos urgentes dos que podem esperar?",
+"Evitas gastar o dinheiro reservado para uma meta?",
+"Procuras aprender o necessário para alcançar os teus objetivos?",
+"Celebras pequenas conquistas sem prejudicar o orçamento?",
+"Consideras o custo real dos objetivos que estabeleces?",
+"Planeias os passos necessários para atingir uma meta?",
+"Consegues manter o foco numa prioridade financeira?",
+"Definiste objetivos de curto e longo prazo?",
+"Procuras medir os resultados das tuas decisões?",
+"Transformas intenções financeiras em ações concretas?"
+],
+"Conhecimento financeiro":[
+"Compreendes a diferença entre rendimento e lucro?",
+"Sabes o que significa elaborar um orçamento?",
+"Compreendes como os juros podem aumentar uma dívida?",
+"Conheces a diferença entre poupar e investir?",
+"Sabes por que motivo é importante comparar taxas?",
+"Compreendes o que é inflação?",
+"Conheces os riscos de promessas de lucro garantido?",
+"Sabes identificar sinais comuns de fraude financeira?",
+"Compreendes a importância de ler contratos?",
+"Conheces a diferença entre despesas fixas e variáveis?",
+"Sabes por que motivo uma reserva de emergência é útil?",
+"Compreendes como funciona o pagamento de juros?",
+"Conheces a importância de diversificar investimentos?",
+"Sabes que investimentos podem envolver perdas?",
+"Consegues avaliar se uma informação financeira é confiável?",
+"Compreendes o significado de prazo e liquidez?",
+"Conheces os custos associados a serviços bancários?",
+"Sabes distinguir uma necessidade de um desejo?",
+"Procuras aprender sobre finanças em fontes confiáveis?",
+"Consegues aplicar conhecimentos financeiros no quotidiano?"
+],
+"Visão de futuro":[
+"Pensas na tua segurança financeira a longo prazo?",
+"Consideras como as tuas decisões atuais afetam o futuro?",
+"Procuras desenvolver competências que aumentem as tuas oportunidades?",
+"Planeias como enfrentar mudanças no rendimento?",
+"Consideras a possibilidade de construir fontes adicionais de rendimento?",
+"Pensaste nas necessidades financeiras da tua família no futuro?",
+"Procuras preparar-te para objetivos de longo prazo?",
+"Evitas comprometer o futuro por causa de desejos imediatos?",
+"Consideras a importância de proteger os teus bens?",
+"Procuras melhorar a tua educação financeira continuamente?",
+"Pensaste em como gostarias de viver daqui a cinco anos?",
+"Procuras criar hábitos financeiros sustentáveis?",
+"Consideras formas de aumentar a tua capacidade de poupança?",
+"Planeias investimentos apenas depois de compreender os riscos?",
+"Procuras construir maior independência financeira?",
+"Consideras a importância de ter mais do que uma opção de rendimento?",
+"Estás disposto a aprender e adaptar os teus planos?",
+"Pensaste em como lidar com despesas futuras importantes?",
+"Procuras tomar decisões financeiras com visão de longo prazo?",
+"Costumas transformar planos futuros em ações no presente?"
+]
+};
+
+const scale=[
+"Nunca","Raramente","Às vezes","Muitas vezes","Sempre"
+];
+let financeQuestions=[],financeAnswers=[],financeIndex=0,financeMode="geral";
+
+const categoryGrid=document.getElementById("categoryGrid");
+categories.forEach((cat,i)=>{
+ const b=document.createElement("button");
+ b.className="category";
+ b.innerHTML=(i+1)+". "+cat+"<small>20 perguntas · Avaliação individual</small>";
+ b.addEventListener("click",()=>startFinance(cat));
+ categoryGrid.appendChild(b);
+});
+
+window.showView=function(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.startFinance=function(which){
+ financeMode=which;
+ if(which==="geral"){
+  financeQuestions=[];
+  categories.forEach(cat=>{
+   const qs=questionBank[cat];
+   financeQuestions.push({category:cat,text:qs[0]},{category:cat,text:qs[1]});
+  });
+ }else{
+  financeQuestions=questionBank[which].map(text=>({category:which,text}));
+ }
+ financeAnswers=Array(financeQuestions.length).fill(null);
+ financeIndex=0;
+ showView("financeQuiz");
+ renderFinanceQuestion();
+};
+
+function renderFinanceQuestion(){
+ const q=financeQuestions[financeIndex];
+ const total=financeQuestions.length;
+ const pct=Math.round((financeIndex+1)/total*100);
+ document.getElementById("quizEyebrow").textContent="Avaliação financeira";
+ document.getElementById("quizCategory").textContent=financeMode==="geral"?"Avaliação geral":financeMode;
+ document.getElementById("quizTag").textContent=q.category;
+ document.getElementById("progressText").textContent=`Pergunta ${financeIndex+1} de ${total}`;
+ document.getElementById("progressPercent").textContent=pct+"%";
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("questionText").textContent=q.text;
+ const answers=document.getElementById("answers");
+ answers.innerHTML="";
+ scale.forEach((label,i)=>{
+  const b=document.createElement("button");
+  b.className="answer"+(financeAnswers[financeIndex]===i?" selected":"");
+  b.textContent=label;
+  b.addEventListener("click",()=>{
+   financeAnswers[financeIndex]=i;
+   renderFinanceQuestion();
+  });
+  answers.appendChild(b);
+ });
+ document.getElementById("prevBtn").disabled=financeIndex===0;
+ const next=document.getElementById("nextBtn");
+ next.disabled=financeAnswers[financeIndex]===null;
+ next.textContent=financeIndex===total-1?"Ver resultado":"Seguinte";
+}
+window.prevQuestion=function(){
+ if(financeIndex>0){financeIndex--;renderFinanceQuestion();}
+};
+window.nextQuestion=function(){
+ if(financeAnswers[financeIndex]===null)return;
+ if(financeIndex<financeQuestions.length-1){financeIndex++;renderFinanceQuestion();}
+ else calculateFinance();
+};
+
+function calculateFinance(){
+ const byCategory={};
+ categories.forEach(c=>byCategory[c]=[]);
+ financeQuestions.forEach((q,i)=>byCategory[q.category].push(financeAnswers[i]));
+ const scores={};
+ Object.keys(byCategory).forEach(c=>{
+  const vals=byCategory[c];
+  if(vals.length)scores[c]=Math.round(vals.reduce((a,b)=>a+b,0)/(vals.length*4)*100);
+ });
+ const all=financeAnswers.reduce((a,b)=>a+b,0);
+ const score=Math.round(all/(financeAnswers.length*4)*100);
+ let profile,desc,strength,challenge,tips;
+ if(score<=20){
+  profile="Gastador Impulsivo";
+  desc="As respostas sugerem que podes beneficiar de maior controlo e consciência sobre as tuas decisões financeiras.";
+  strength="O primeiro passo é reconhecer os hábitos que podem ser melhorados. Essa consciência permite começar a mudar.";
+  challenge="A tua prioridade pode ser controlar compras por impulso, organizar despesas e evitar gastar sem planeamento.";
+  tips=["Regista todas as despesas durante 30 dias.","Define um limite semanal para gastos não essenciais.","Antes de comprar, espera 24 horas e avalia se precisas mesmo do produto.","Começa por reservar uma pequena quantia quando receberes dinheiro."];
+ }else if(score<=40){
+  profile="Financeiramente Desorganizado";
+  desc="Existem alguns hábitos positivos, mas a organização financeira pode ainda não ser consistente.";
+  strength="Já podes ter consciência de algumas necessidades e prioridades financeiras.";
+  challenge="O principal desafio é transformar boas intenções em rotinas simples e regulares.";
+  tips=["Cria uma lista das despesas fixas e variáveis.","Organiza as contas por data de pagamento.","Define um orçamento semanal simples.","Acompanha o dinheiro que entra e sai."];
+ }else if(score<=60){
+  profile="Poupador Iniciante";
+  desc="As respostas indicam uma base de hábitos financeiros positivos, com espaço para ganhar consistência.";
+  strength="Demonstras sinais de preocupação com a organização, as prioridades e a poupança.";
+  challenge="Podes trabalhar na regularidade da poupança e na preparação para despesas inesperadas.";
+  tips=["Define uma meta de poupança mensal realista.","Separa o dinheiro reservado das despesas do dia a dia.","Constrói gradualmente uma reserva de emergência.","Revê o orçamento uma vez por semana."];
+ }else if(score<=80){
+  profile="Planeador Financeiro";
+  desc="As tuas respostas sugerem hábitos de organização e planeamento relativamente consistentes.";
+  strength="Tendes a considerar prioridades, objetivos e consequências antes de tomar decisões.";
+  challenge="O próximo passo é melhorar a estratégia, acompanhar resultados e preparar objetivos de longo prazo.";
+  tips=["Revê o orçamento no início de cada mês.","Calcula quanto precisas para cada objetivo.","Estuda opções de poupança e investimento adequadas ao teu perfil de risco.","Mantém uma reserva para imprevistos."];
+ }else{
+  profile="Investidor Estratégico";
+  desc="As respostas indicam hábitos financeiros muito consistentes e uma visão orientada para objetivos.";
+  strength="Demonstras preocupação com planeamento, conhecimento e preparação para o futuro.";
+  challenge="Continua a avaliar riscos, atualizar conhecimentos e evitar excesso de confiança.";
+  tips=["Continua a acompanhar os teus objetivos financeiros.","Estuda os riscos antes de qualquer investimento.","Diversifica apenas quando compreenderes os produtos envolvidos.","Revê periodicamente os teus planos e a tua reserva de segurança."];
+ }
+ document.getElementById("profileName").textContent=profile;
+ document.getElementById("profileDesc").textContent=desc;
+ document.getElementById("scoreChip").textContent="Pontuação de hábitos: "+score+"/100";
+ document.getElementById("strengthText").textContent=strength;
+ document.getElementById("challengeText").textContent=challenge;
+ const ul=document.getElementById("recommendations");ul.innerHTML="";
+ tips.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
+ const bars=document.getElementById("profileBars");bars.innerHTML="";
+ Object.entries(scores).forEach(([name,val])=>{
+  const wrap=document.createElement("div");wrap.className="bar-row";
+  wrap.innerHTML=`<div class="bar-label"><span>${name}</span><strong>${val}%</strong></div><div class="mini-track"><div class="mini-fill" style="width:${val}%"></div></div>`;
+  bars.appendChild(wrap);
+ });
+ showView("financeResult");
+}
+window.shareFinance=function(){
+ const txt=`O meu resultado no Centro de Descoberta Pessoal – Saldo Positivo: ${document.getElementById("profileName").textContent}. ${document.getElementById("scoreChip").textContent}.`;
+ shareText(txt);
+};
+
+const careerAreas={
+ "Comunicação e pessoas":{
+  desc:"Tens interesse em comunicar, ajudar, orientar e trabalhar em contacto com outras pessoas.",
+  jobs:["Atendimento ao cliente","Recursos humanos","Educação e formação","Comunicação e relações públicas","Apoio comunitário"],
+  skills:["Escuta ativa","Comunicação oral e escrita","Empatia e cooperação","Resolução de conflitos"],
+  next:"Experimenta uma atividade de voluntariado, atendimento ou comunicação e observa se gostas de trabalhar diretamente com pessoas."
+ },
+ "Números e organização":{
+  desc:"Tens interesse em organizar informações, trabalhar com números, processos e tarefas estruturadas.",
+  jobs:["Assistente administrativo","Contabilidade (com formação adequada)","Gestão de stock","Apoio financeiro","Logística"],
+  skills:["Organização","Atenção ao detalhe","Raciocínio lógico","Excel e ferramentas de gestão"],
+  next:"Experimenta organizar um pequeno orçamento ou inventário e aprende ferramentas básicas de folhas de cálculo."
+ },
+ "Tecnologia e análise":{
+  desc:"Tens curiosidade por tecnologia, ferramentas digitais, investigação e resolução de problemas.",
+  jobs:["Suporte informático","Análise de dados (com formação)","Desenvolvimento de software","Assistência técnica","Gestão de sistemas"],
+  skills:["Pensamento analítico","Literacia digital","Resolução de problemas","Aprendizagem contínua"],
+  next:"Escolhe um curso introdutório gratuito de informática, programação ou análise de dados e experimenta um pequeno projeto."
+ },
+ "Criatividade e expressão":{
+  desc:"Tens interesse em criar, comunicar ideias, desenvolver conteúdos e encontrar soluções originais.",
+  jobs:["Design gráfico","Criação de conteúdos","Marketing digital","Fotografia","Redação e edição"],
+  skills:["Criatividade","Comunicação visual","Narrativa","Utilização de ferramentas digitais"],
+  next:"Cria um pequeno projeto visual ou de conteúdo e constrói um portefólio com os teus melhores trabalhos."
+ },
+ "Atividades práticas":{
+  desc:"Tens interesse em tarefas concretas, execução prática, utilização de ferramentas e resolução de situações do dia a dia.",
+  jobs:["Manutenção técnica","Eletricidade (com formação e certificação)","Cozinha e restauração","Construção e acabamentos","Operações e serviços"],
+  skills:["Destreza prática","Segurança no trabalho","Planeamento de tarefas","Resolução de problemas"],
+  next:"Procura uma experiência prática supervisionada ou formação profissional na área que mais te desperta interesse."
+ },
+ "Negócios e iniciativa":{
+  desc:"Tens interesse em criar oportunidades, vender, negociar, liderar e desenvolver projetos.",
+  jobs:["Empreendedorismo","Vendas","Comércio e gestão","Marketing","Gestão de pequenos negócios"],
+  skills:["Negociação","Planeamento","Iniciativa","Gestão de clientes e custos"],
+  next:"Escolhe uma ideia simples de negócio, calcula os custos e testa a procura antes de investir dinheiro."
+ }
+};
+
+const careerQuestions=[
+ {q:"Que tipo de atividade gostarias mais de realizar?",a:[
+  ["Conversar, orientar ou ajudar pessoas","Comunicação e pessoas"],
+  ["Organizar contas e documentos","Números e organização"],
+  ["Explorar ferramentas e resolver problemas digitais","Tecnologia e análise"],
+  ["Criar imagens, textos ou ideias","Criatividade e expressão"],
+  ["Construir, reparar ou preparar algo","Atividades práticas"],
+  ["Vender produtos ou desenvolver um negócio","Negócios e iniciativa"]
+ ]},
+ {q:"Num projeto de grupo, que papel preferes assumir?",a:[
+  ["Apoiar a equipa e facilitar a comunicação","Comunicação e pessoas"],
+  ["Organizar prazos e controlar recursos","Números e organização"],
+  ["Pesquisar soluções tecnológicas","Tecnologia e análise"],
+  ["Pensar numa apresentação original","Criatividade e expressão"],
+  ["Executar e testar as tarefas práticas","Atividades práticas"],
+  ["Definir objetivos e coordenar o projeto","Negócios e iniciativa"]
+ ]},
+ {q:"Que tipo de problema gostarias mais de resolver?",a:[
+  ["Uma dificuldade de comunicação entre pessoas","Comunicação e pessoas"],
+  ["Uma diferença nas contas ou no orçamento","Números e organização"],
+  ["Uma falha num programa ou sistema","Tecnologia e análise"],
+  ["Uma mensagem que precisa de ser mais interessante","Criatividade e expressão"],
+  ["Um equipamento ou objeto que deixou de funcionar","Atividades práticas"],
+  ["Um negócio que precisa de conquistar clientes","Negócios e iniciativa"]
+ ]},
+ {q:"Qual destas atividades desperta mais a tua curiosidade?",a:[
+  ["Ensinar ou aconselhar alguém","Comunicação e pessoas"],
+  ["Analisar despesas e receitas","Números e organização"],
+  ["Aprender a utilizar uma nova tecnologia","Tecnologia e análise"],
+  ["Desenhar ou produzir conteúdos","Criatividade e expressão"],
+  ["Montar, preparar ou reparar alguma coisa","Atividades práticas"],
+  ["Criar uma ideia para vender um produto","Negócios e iniciativa"]
+ ]},
+ {q:"Que ambiente de trabalho parece mais interessante?",a:[
+  ["Um espaço com contacto frequente com pessoas","Comunicação e pessoas"],
+  ["Um escritório com processos e organização","Números e organização"],
+  ["Um ambiente digital ou tecnológico","Tecnologia e análise"],
+  ["Um estúdio ou espaço de criação","Criatividade e expressão"],
+  ["Um local com tarefas práticas e movimento","Atividades práticas"],
+  ["Um ambiente comercial ou de gestão","Negócios e iniciativa"]
+ ]},
+ {q:"Quando aprendes algo novo, o que mais te motiva?",a:[
+  ["Poder utilizar esse conhecimento para ajudar alguém","Comunicação e pessoas"],
+  ["Compreender regras e organizar informação","Números e organização"],
+  ["Descobrir como a tecnologia funciona","Tecnologia e análise"],
+  ["Criar algo diferente com o que aprendeste","Criatividade e expressão"],
+  ["Aplicar imediatamente numa tarefa concreta","Atividades práticas"],
+  ["Transformar o conhecimento numa oportunidade","Negócios e iniciativa"]
+ ]},
+ {q:"Qual destas conquistas te daria mais satisfação?",a:[
+  ["Ajudar alguém a ultrapassar uma dificuldade","Comunicação e pessoas"],
+  ["Organizar um sistema que funciona bem","Números e organização"],
+  ["Desenvolver uma solução tecnológica útil","Tecnologia e análise"],
+  ["Criar um trabalho original e reconhecido","Criatividade e expressão"],
+  ["Concluir uma tarefa técnica com sucesso","Atividades práticas"],
+  ["Fazer crescer um projeto ou negócio","Negócios e iniciativa"]
+ ]},
+ {q:"Que tipo de conteúdo preferes aprender?",a:[
+  ["Psicologia, educação e relações humanas","Comunicação e pessoas"],
+  ["Finanças, administração e matemática","Números e organização"],
+  ["Informática, ciência e tecnologia","Tecnologia e análise"],
+  ["Arte, design e comunicação","Criatividade e expressão"],
+  ["Técnicas, ferramentas e trabalhos manuais","Atividades práticas"],
+  ["Empreendedorismo, vendas e liderança","Negócios e iniciativa"]
+ ]},
+ {q:"Se tivesses de escolher uma tarefa para amanhã, qual seria?",a:[
+  ["Acompanhar e orientar uma pessoa","Comunicação e pessoas"],
+  ["Preparar um relatório de despesas","Números e organização"],
+  ["Testar uma aplicação ou ferramenta","Tecnologia e análise"],
+  ["Criar uma campanha visual","Criatividade e expressão"],
+  ["Organizar ou reparar um espaço","Atividades práticas"],
+  ["Planear a venda de um produto","Negócios e iniciativa"]
+ ]},
+ {q:"O que gostarias de desenvolver mais no teu futuro?",a:[
+  ["Capacidade de comunicar e trabalhar com pessoas","Comunicação e pessoas"],
+  ["Competências de gestão e organização","Números e organização"],
+  ["Conhecimentos técnicos e digitais","Tecnologia e análise"],
+  ["Capacidade de criar e expressar ideias","Criatividade e expressão"],
+  ["Competências técnicas e manuais","Atividades práticas"],
+  ["Capacidade de liderar e empreender","Negócios e iniciativa"]
+ ]}
+];
+
+let careerIndex=0,careerAnswers=[];
+window.startCareer=function(){
+ careerIndex=0;careerAnswers=Array(careerQuestions.length).fill(null);
+ showView("careerQuiz");renderCareer();
+};
+function renderCareer(){
+ const q=careerQuestions[careerIndex],total=careerQuestions.length;
+ const pct=Math.round((careerIndex+1)/total*100);
+ document.getElementById("careerProgressText").textContent=`Pergunta ${careerIndex+1} de ${total}`;
+ document.getElementById("careerProgressPercent").textContent=pct+"%";
+ document.getElementById("careerProgressBar").style.width=pct+"%";
+ document.getElementById("careerQuestion").textContent=q.q;
+ const box=document.getElementById("careerAnswers");box.innerHTML="";
+ q.a.forEach(([label,area],i)=>{
+  const b=document.createElement("button");
+  b.className="answer"+(careerAnswers[careerIndex]===area?" selected":"");
+  b.textContent=label;
+  b.addEventListener("click",()=>{careerAnswers[careerIndex]=area;renderCareer();});
+  box.appendChild(b);
+ });
+ document.getElementById("careerPrev").disabled=careerIndex===0;
+ const next=document.getElementById("careerNext");
+ next.disabled=careerAnswers[careerIndex]===null;
+ next.textContent=careerIndex===total-1?"Ver resultado":"Seguinte";
+}
+window.careerPrev=function(){
+ if(careerIndex>0){careerIndex--;renderCareer();}
+};
+window.careerNext=function(){
+ if(!careerAnswers[careerIndex])return;
+ if(careerIndex<careerQuestions.length-1){careerIndex++;renderCareer();}
+ else calculateCareer();
+};
+function calculateCareer(){
+ const counts={};
+ Object.keys(careerAreas).forEach(k=>counts[k]=0);
+ careerAnswers.forEach(a=>counts[a]++);
+ const ranked=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ const top=ranked[0][0],second=ranked[1][0],data=careerAreas[top];
+ document.getElementById("careerTopName").textContent=top;
+ document.getElementById("careerTopDesc").textContent=data.desc;
+ document.getElementById("careerSecond").textContent=second+" surge como outra área de interesse nas tuas respostas.";
+ const bars=document.getElementById("careerBars");bars.innerHTML="";
+ ranked.forEach(([name,val])=>{
+  const pct=Math.round(val/careerAnswers.length*100);
+  const wrap=document.createElement("div");wrap.className="bar-row";
+  wrap.innerHTML=`<div class="bar-label"><span>${name}</span><strong>${pct}%</strong></div><div class="mini-track"><div class="mini-fill" style="width:${pct}%"></div></div>`;
+  bars.appendChild(wrap);
+ });
+ fillList("careerJobs",data.jobs);
+ fillList("careerSkills",data.skills);
+ document.getElementById("careerNextStep").textContent=data.next;
+ showView("careerResult");
+}
+function fillList(id,items){
+ const ul=document.getElementById(id);ul.innerHTML="";
+ items.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
+}
+window.shareCareer=function(){
+ const txt="O meu resultado no Centro de Descoberta Pessoal – Saldo Positivo: a minha principal área de interesse é "+document.getElementById("careerTopName").textContent+".";
+ shareText(txt);
+};
+function shareText(txt){
+ if(navigator.share){
+  navigator.share({title:"Saldo Positivo",text:txt}).catch(()=>{});
+ }else if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(()=>alert("Resultado copiado!")).catch(()=>prompt("Copia o teu resultado:",txt));
+ }else{
+  prompt("Copia o teu resultado:",txt);
+ }
+}
+})();
+</script>
+</body>
+</html>
