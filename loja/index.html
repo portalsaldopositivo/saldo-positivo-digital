@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073f32">
+<meta name="description" content="Loja Saldo Positivo: planners, e-books e recursos digitais para organizar as tuas finanças e desenvolver competências.">
+<title>Loja Digital | Saldo Positivo</title>
+<style>
+:root{--green:#073f32;--green2:#0b6049;--gold:#d8ad52;--cream:#fbf9f3;--ink:#18352d;--muted:#6b7b73;--line:#e9e7df}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+header{background:var(--green);color:#fff;box-shadow:0 4px 20px #001b1425}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#f4d98f,#c28d32);color:var(--green);display:grid;place-items:center;font-weight:900}.brand small{display:block;color:#e7cb87;font-size:10px;letter-spacing:2px}.links{display:flex;gap:22px;font-size:13px;font-weight:700}.links a:hover{color:#f2cf7d}.back{border:1px solid #ffffff70;padding:9px 14px;border-radius:25px}
+.hero{background:radial-gradient(circle at 85% 20%,#d7b45a30,transparent 28%),linear-gradient(120deg,#073f32,#0c6049);color:#fff;padding:65px 0 72px}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.eyebrow{color:#f2d48c;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}.hero h1{font-size:clamp(36px,5vw,54px);line-height:1.08;letter-spacing:-1.5px;margin-bottom:17px}.hero h1 span{color:#f0cf7b}.hero p{max-width:610px;color:#e1eee7;font-size:15px}.hero-art{min-height:220px;display:grid;place-items:center}.seal{width:205px;height:205px;border-radius:50%;background:linear-gradient(145deg,#f4dfaa,#c9963e);display:grid;place-items:center;box-shadow:0 25px 65px #001c164d;color:var(--green);text-align:center;padding:25px}.seal strong{font-size:28px;line-height:1.1}.seal span{font-size:11px;font-weight:800;letter-spacing:2px}
+main{padding:55px 0 75px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.kicker{color:#a77b2c;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.intro h2{font-size:clamp(25px,3vw,34px);color:var(--green);line-height:1.2;margin:6px 0}.intro p{font-size:13px;color:var(--muted);max-width:640px}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 24px #092f230d;display:flex;flex-direction:column}.cover{height:245px;background:linear-gradient(145deg,#0b6049,#073326);display:grid;place-items:center;padding:22px}.cover img{height:100%;max-width:100%;object-fit:contain;border-radius:8px;box-shadow:0 12px 25px #001b1440}.cover-placeholder{height:100%;width:155px;border-radius:9px;background:linear-gradient(145deg,#f5e5bd,#d8ad52);color:var(--green);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;box-shadow:0 12px 25px #001b1440}.cover-placeholder strong{font-size:21px;line-height:1.15;margin:13px 0}.cover-placeholder small{font-size:9px;letter-spacing:1px;font-weight:900}
+.body{padding:21px;display:flex;flex-direction:column;flex:1}.tag{display:inline-block;align-self:flex-start;background:#e7f3eb;color:#176345;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:900;letter-spacing:.5px;margin-bottom:11px}.tag.soon{background:#f8edcf;color:#95671c}.body h3{font-size:19px;color:var(--green);line-height:1.3;margin-bottom:9px}.body p{font-size:13px;color:var(--muted);margin-bottom:15px}.features{padding-left:18px;color:#53685e;font-size:12px;margin:0 0 18px}.features li{margin:5px 0}.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}.price{font-size:19px;font-weight:900;color:var(--green)}.price small{display:block;font-size:10px;font-weight:500;color:var(--muted)}.button{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--green);font-weight:900;font-size:12px;padding:11px 16px;border-radius:25px}.button:hover{filter:brightness(.96);transform:translateY(-1px)}.button.disabled{background:#efeee8;color:#777;cursor:default}
+.note{margin-top:28px;background:#f1f4ed;border:1px solid #e0e8dd;border-radius:17px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:start}.note-icon{font-size:25px}.note h3{font-size:15px;color:var(--green);margin-bottom:4px}.note p{font-size:12px;color:var(--muted)}
+.help{margin-top:48px;background:var(--green);color:#fff;border-radius:22px;padding:27px;display:flex;align-items:center;justify-content:space-between;gap:20px}.help h2{font-size:23px;margin-bottom:5px}.help p{font-size:13px;color:#dcebe3;max-width:620px}.help a{background:#fff;color:var(--green);padding:11px 16px;border-radius:25px;font-size:12px;font-weight:900;white-space:nowrap}
+footer{background:#062e25;color:#c4d5cb;padding:25px 0;text-align:center;font-size:11px}footer a{color:#f0d18c;font-weight:700}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:10px}.hero-art{min-height:160px}.seal{width:155px;height:155px}.seal strong{font-size:22px}.product-grid{grid-template-columns:repeat(2,1fr)}.cover{height:210px}.links{gap:12px}}
+@media(max-width:540px){.nav{min-height:65px}.links a:not(.back){display:none}.hero{padding:48px 0 55px}.hero h1{font-size:38px}.intro{display:block}.product-grid{grid-template-columns:1fr}.cover{height:260px}.body{padding:19px}.help{align-items:flex-start;flex-direction:column}.help a{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="../"><span class="mark">SP</span><span>SALDO POSITIVO<small>DIGITAL</small></span></a>
+<nav class="links"><a href="../">Início</a><a href="../#academia">Academia</a><a href="../#gratuitas">Ferramentas</a><a class="back" href="../">Voltar ao portal</a></nav>
+</div></header>
+<section class="hero"><div class="container hero-grid">
+<div><div class="eyebrow">Loja digital · Saldo Positivo</div><h1>Recursos para transformar conhecimento em <span>ação.</span></h1><p>Encontra planners, e-books e materiais digitais para organizar as tuas finanças, definir objetivos e desenvolver hábitos mais conscientes. Compra online e recebe os teus ficheiros digitalmente.</p></div>
+<div class="hero-art"><div class="seal"><div><span>APRENDE · ORGANIZA</span><br><strong>Saldo<br>Positivo</strong><br><span>CRESCE</span></div></div></div>
+</div></section>
+<main class="container">
+<div class="intro"><div><div class="kicker">Biblioteca digital</div><h2>Produtos disponíveis</h2><p>Compra segura através da página de pagamento do produto. Os ficheiros digitais são disponibilizados após a confirmação do pagamento.</p></div></div>
+<div class="product-grid">
+<article class="product">
+<div class="cover"><img src="https://public-files.gumroad.com/p09xu0biup68yzxfw3pxpkjy77u9" alt="Capa do Planner de Poupança Inteligente"></div>
+<div class="body"><span class="tag">DISPONÍVEL · PDF DIGITAL</span><h3>Planner de Poupança Inteligente</h3><p>Um plano de 12 meses para definires metas, conheceres a tua capacidade de poupança e acompanhares o teu progresso.</p>
+<ul class="features"><li>41 páginas em PDF</li><li>Planeamento e acompanhamento durante 12 meses</li><li>Campos adaptáveis à tua moeda</li><li>Download digital após a compra</li></ul>
+<div class="buy"><div class="price">US$ 4,99<small>Pagamento e entrega pela Gumroad</small></div><a class="button" href="https://saldopositivo.gumroad.com/l/planner-poupanca-inteligente" target="_blank" rel="noopener">Comprar agora ↗</a></div></div>
+</article>
+<article class="product">
+<div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>COMO SAIR DAS DÍVIDAS</strong><small>PLANO DE 90 DIAS</small></div></div>
+<div class="body"><span class="tag soon">EM PREPARAÇÃO</span><h3>Como Sair das Dívidas em 90 Dias</h3><p>Um livro prático para ajudar a compreender as dívidas, organizar prioridades e construir um plano de recuperação financeira.</p><ul class="features"><li>Conteúdo em desenvolvimento</li><li>Formato digital a definir</li><li>Disponibilidade anunciada nesta loja</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está à venda</small></div><span class="button disabled">Em preparação</span></div></div>
+</article>
+<article class="product">
+<div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>SALDO POSITIVO</strong><small>GUIA DE FINANÇAS PESSOAIS</small></div></div>
+<div class="body"><span class="tag soon">EM PREPARAÇÃO</span><h3>Saldo Positivo — Livro</h3><p>Um guia de educação financeira para aprender a organizar rendimentos, despesas, poupanças e objetivos.</p><ul class="features"><li>Conteúdo em desenvolvimento</li><li>Formato digital a definir</li><li>Novidades nesta página</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está à venda</small></div><span class="button disabled">Em preparação</span></div></div>
+</article>
+</div>
+<div class="note"><div class="note-icon">🔒</div><div><h3>Compra e entrega digital</h3><p>O Planner disponível nesta página é vendido através da Gumroad. Depois de o pagamento ser confirmado, a plataforma disponibiliza o acesso ao ficheiro. Os métodos de pagamento apresentados ao comprador dependem do país e das opções suportadas pela Gumroad.</p></div></div>
+<section class="help"><div><h2>Queres explorar antes de comprar?</h2><p>Visita as ferramentas gratuitas e a Academia Financeira do Saldo Positivo. Podes começar a aprender e organizar as tuas finanças sem custos.</p></div><a href="../#gratuitas">Explorar ferramentas gratuitas →</a></section>
+</main>
+<footer><div class="container">© <span id="year"></span> Saldo Positivo Digital · <a href="../">Voltar ao portal principal</a></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body></html>
