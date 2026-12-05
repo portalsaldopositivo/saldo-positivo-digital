@@ -131,6 +131,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0 35px}
   <h2 class="section-title">Escolhe o teu teste</h2>
   <p class="muted">Podes fazer uma avaliação geral ou analisar uma categoria específica. Cada teste tem 20 perguntas.</p>
   <button class="btn full" style="margin-top:15px" onclick="startFinance('geral')">Avaliação geral – 20 perguntas</button>
+  <button class="btn gold full" style="margin-top:12px" onclick="startInvestor()">📊 Descobrir a minha tolerância ao risco</button>
+  <p class="muted" style="font-size:13px">Perfil do Investidor · 8 perguntas sobre objetivos, horizonte e reação ao risco</p>
   <h3 style="margin-top:28px;color:var(--green)">Testes por categoria</h3>
   <div id="categoryGrid" class="category-grid"></div>
  </div>
@@ -180,6 +182,50 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0 35px}
   <div class="actions">
    <button class="btn light" onclick="showView('financeStart')">Outro teste</button>
    <button class="btn" onclick="shareFinance()">Partilhar resultado</button>
+  </div>
+ </div>
+</section>
+
+<section id="investorQuiz" class="view">
+ <button class="back" onclick="showView('financeStart')">← Sair do teste</button>
+ <div class="panel">
+  <div class="eyebrow">Perfil do Investidor</div>
+  <h2 class="section-title">Como reages ao risco?</h2>
+  <p class="muted">Responde de acordo com o que realmente farias, não com aquilo que achas que deverias fazer.</p>
+  <div class="progress-head"><span id="investorProgressText">Pergunta 1 de 8</span><span id="investorProgressPercent">13%</span></div>
+  <div class="progress"><div id="investorProgressBar" class="progress-bar"></div></div>
+  <span class="tag">Tolerância ao risco</span>
+  <div class="question" id="investorQuestion"></div>
+  <div id="investorAnswers" class="answers"></div>
+  <div class="actions">
+   <button id="investorPrev" class="btn light" onclick="investorPrev()">Anterior</button>
+   <button id="investorNext" class="btn" onclick="investorNext()" disabled>Seguinte</button>
+  </div>
+ </div>
+</section>
+
+<section id="investorResult" class="view">
+ <button class="back" onclick="showView('financeStart')">← Voltar aos testes</button>
+ <div class="panel">
+  <div class="result-top">
+   <div class="result-icon">📊</div>
+   <div class="eyebrow">O teu perfil de risco</div>
+   <h2 id="investorProfileName" class="result-name"></h2>
+   <span id="investorScore" class="score"></span>
+   <p id="investorProfileDesc" class="muted"></p>
+  </div>
+  <div class="result-section">
+   <h3>O que este perfil significa</h3>
+   <p id="investorMeaning"></p>
+  </div>
+  <div class="result-section">
+   <h3>Pontos a considerar</h3>
+   <ul id="investorTips" class="tip-list"></ul>
+  </div>
+  <div class="notice">Este questionário é educativo e indica apenas uma tolerância aproximada ao risco. Não avalia toda a tua situação financeira, capacidade de suportar perdas, necessidades de liquidez ou conhecimento dos produtos. Não constitui recomendação de investimento nem garante resultados. Antes de investir, considera a tua reserva de emergência, dívidas, objetivos e prazo.</div>
+  <div class="actions">
+   <button class="btn light" onclick="startInvestor()">Repetir teste</button>
+   <button class="btn" onclick="shareInvestor()">Partilhar resultado</button>
   </div>
  </div>
 </section>
@@ -607,6 +653,112 @@ function calculateFinance(){
 }
 window.shareFinance=function(){
  const txt=`O meu resultado no Centro de Descoberta Pessoal – Saldo Positivo: ${document.getElementById("profileName").textContent}. ${document.getElementById("scoreChip").textContent}.`;
+ shareText(txt);
+};
+
+const investorQuestions=[
+ {q:"Imagina que investiste e o valor da aplicação desce 10% num curto período. O que provavelmente farias?",a:[
+  ["Resgataria o dinheiro para evitar perdas maiores",0],
+  ["Esperaria e avaliaria a situação antes de decidir",1],
+  ["Manteria o plano e analisaria se faz sentido reforçar",2]
+ ]},
+ {q:"Como te sentirias se o valor do teu investimento variasse bastante de mês para mês?",a:[
+  ["Muito desconfortável; prefiro estabilidade",0],
+  ["Aceitaria alguma variação, dentro de limites",1],
+  ["Aceitaria oscilações significativas por um objetivo de longo prazo",2]
+ ]},
+ {q:"Quando poderias precisar do dinheiro que pretendes investir?",a:[
+  ["Dentro de um ano ou menos",0],
+  ["Daqui a 1 a 5 anos",1],
+  ["Só daqui a mais de 5 anos",2]
+ ]},
+ {q:"Qual destas prioridades se aproxima mais de ti?",a:[
+  ["Proteger o capital, mesmo que o crescimento seja baixo",0],
+  ["Equilibrar segurança e possibilidade de crescimento",1],
+  ["Procurar maior crescimento, aceitando perdas pelo caminho",2]
+ ]},
+ {q:"Se uma aplicação apresentasse perdas durante vários meses, como reagirias?",a:[
+  ["Ficaria ansioso(a) e provavelmente sairia",0],
+  ["Reveria os motivos, o prazo e o peso no meu orçamento",1],
+  ["Conseguiria manter a calma se o risco estivesse previsto e fosse suportável",2]
+ ]},
+ {q:"Que tipo de evolução preferes para o teu dinheiro?",a:[
+  ["Pequenas variações e maior previsibilidade",0],
+  ["Algumas variações em troca de potencial de crescimento",1],
+  ["Variações maiores se houver potencial de crescimento a longo prazo",2]
+ ]},
+ {q:"Se tivesses uma despesa importante inesperada, de onde viria o dinheiro?",a:[
+  ["Precisaria de resgatar o investimento",0],
+  ["Teria alguma poupança, mas poderia precisar de parte do investimento",1],
+  ["Teria uma reserva separada e não dependeria desse investimento",2]
+ ]},
+ {q:"Qual frase descreve melhor a tua experiência e conforto com investimentos?",a:[
+  ["Tenho pouca experiência e prefiro opções simples e fáceis de compreender",0],
+  ["Conheço alguns produtos e procuro aprender antes de assumir riscos",1],
+  ["Compreendo que posso perder capital e sinto-me confortável a avaliar diferentes níveis de risco",2]
+ ]}
+];
+let investorIndex=0,investorAnswers=[];
+window.startInvestor=function(){
+ investorIndex=0;investorAnswers=Array(investorQuestions.length).fill(null);
+ showView("investorQuiz");renderInvestor();
+};
+function renderInvestor(){
+ const q=investorQuestions[investorIndex],total=investorQuestions.length;
+ const pct=Math.round((investorIndex+1)/total*100);
+ document.getElementById("investorProgressText").textContent="Pergunta "+(investorIndex+1)+" de "+total;
+ document.getElementById("investorProgressPercent").textContent=pct+"%";
+ document.getElementById("investorProgressBar").style.width=pct+"%";
+ document.getElementById("investorQuestion").textContent=q.q;
+ const box=document.getElementById("investorAnswers");box.innerHTML="";
+ q.a.forEach(([label,value])=>{
+  const b=document.createElement("button");
+  b.className="answer"+(investorAnswers[investorIndex]===value?" selected":"");
+  b.textContent=label;
+  b.addEventListener("click",()=>{investorAnswers[investorIndex]=value;renderInvestor();});
+  box.appendChild(b);
+ });
+ document.getElementById("investorPrev").disabled=investorIndex===0;
+ const next=document.getElementById("investorNext");
+ next.disabled=investorAnswers[investorIndex]===null;
+ next.textContent=investorIndex===total-1?"Ver resultado":"Seguinte";
+}
+window.investorPrev=function(){
+ if(investorIndex>0){investorIndex--;renderInvestor();}
+};
+window.investorNext=function(){
+ if(investorAnswers[investorIndex]===null)return;
+ if(investorIndex<investorQuestions.length-1){investorIndex++;renderInvestor();}
+ else calculateInvestor();
+};
+function calculateInvestor(){
+ const score=investorAnswers.reduce((sum,value)=>sum+value,0);
+ let profile,desc,meaning,tips;
+ if(score<=5){
+  profile="Investidor Conservador";
+  desc="As tuas respostas indicam preferência por estabilidade e menor exposição a oscilações.";
+  meaning="Tendes a dar prioridade à preservação do capital e a sentir maior desconforto com perdas ou variações acentuadas. Produtos com risco elevado podem não corresponder ao teu conforto, mas mesmo opções consideradas conservadoras podem ter riscos.";
+  tips=["Define primeiro uma reserva de emergência acessível.","Compara riscos, custos, prazos e condições antes de escolher qualquer produto.","Não confundas baixo risco com ausência de risco ou capital garantido.","Evita investir dinheiro de que possas precisar em breve."];
+ }else if(score<=11){
+  profile="Investidor Moderado";
+  desc="As tuas respostas indicam uma procura de equilíbrio entre estabilidade e crescimento.";
+  meaning="Podes aceitar alguma oscilação em troca de potencial de crescimento, desde que compreendas os riscos e mantenhas uma estratégia compatível com os teus objetivos e prazos.";
+  tips=["Define objetivos e prazos para cada investimento.","Distribui o risco com conhecimento, sem investir em produtos que não compreendes.","Avalia se suportarias perdas sem comprometer despesas essenciais.","Revê custos, liquidez e riscos antes de decidir."];
+ }else{
+  profile="Investidor Arrojado";
+  desc="As tuas respostas indicam maior conforto com oscilações e possibilidade de perdas em busca de crescimento.";
+  meaning="Tendes a aceitar maior volatilidade, sobretudo em objetivos de longo prazo. Isso não significa que devas assumir riscos elevados: a capacidade financeira para suportar perdas é tão importante como a disposição emocional.";
+  tips=["Confirma que tens reserva de emergência e não precisas do capital no curto prazo.","Define antecipadamente quanto poderias perder sem comprometer a tua estabilidade.","Diversifica de forma consciente e evita concentração excessiva.","Não confundas tolerância ao risco com necessidade de correr riscos ou procurar ganhos rápidos."];
+ }
+ document.getElementById("investorProfileName").textContent=profile;
+ document.getElementById("investorScore").textContent="Pontuação indicativa: "+score+"/16";
+ document.getElementById("investorProfileDesc").textContent=desc;
+ document.getElementById("investorMeaning").textContent=meaning;
+ fillList("investorTips",tips);
+ showView("investorResult");
+}
+window.shareInvestor=function(){
+ const txt="O meu resultado no Perfil do Investidor – Saldo Positivo: "+document.getElementById("investorProfileName").textContent+". "+document.getElementById("investorScore").textContent+".";
  shareText(txt);
 };
 
