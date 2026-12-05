@@ -19,6 +19,14 @@ main{padding:55px 0 75px}.intro{display:flex;justify-content:space-between;align
 footer{background:#062e25;color:#c4d5cb;padding:25px 0;text-align:center;font-size:11px}footer a{color:#f0d18c;font-weight:700}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:10px}.hero-art{min-height:160px}.seal{width:155px;height:155px}.seal strong{font-size:22px}.product-grid{grid-template-columns:repeat(2,1fr)}.cover{height:210px}.links{gap:12px}}
 @media(max-width:540px){.nav{min-height:65px}.links a:not(.back){display:none}.hero{padding:48px 0 55px}.hero h1{font-size:38px}.intro{display:block}.product-grid{grid-template-columns:1fr}.cover{height:260px}.body{padding:19px}.help{align-items:flex-start;flex-direction:column}.help a{white-space:normal}}
+
+.category{margin:0 0 55px;scroll-margin-top:25px}
+.category-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 20px}
+.category-head h2{font-size:clamp(23px,3vw,30px);color:var(--green);line-height:1.2;margin:6px 0}
+.category-head p{font-size:13px;color:var(--muted);max-width:650px}
+.category .product-grid{margin-top:0}
+@media(max-width:540px){.category-head{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -31,7 +39,10 @@ footer{background:#062e25;color:#c4d5cb;padding:25px 0;text-align:center;font-si
 <div class="hero-art"><div class="seal"><div><span>APRENDE · ORGANIZA</span><br><strong>Saldo<br>Positivo</strong><br><span>CRESCE</span></div></div></div>
 </div></section>
 <main class="container">
-<div class="intro"><div><div class="kicker">Biblioteca digital</div><h2>Produtos disponíveis</h2><p>Compra segura através da página de pagamento do produto. Os ficheiros digitais são disponibilizados após a confirmação do pagamento.</p></div></div>
+<div class="intro"><div><div class="kicker">Loja Saldo Positivo</div><h2>Conhecimento, ferramentas e recursos para crescer</h2><p>Explora os nossos e-books, planners, ferramentas Premium e cursos. Os produtos disponíveis para compra estão identificados; os restantes serão anunciados quando estiverem prontos.</p></div></div>
+
+<section class="category" id="ebooks-planners">
+<div class="category-head"><div><div class="kicker">Leitura e organização</div><h2>E-books e planners</h2><p>Materiais digitais para transformar conhecimento em ações práticas.</p></div><span class="tag">PRODUTOS DIGITAIS</span></div>
 <div class="product-grid">
 <article class="product">
 <div class="cover"><img src="https://public-files.gumroad.com/p09xu0biup68yzxfw3pxpkjy77u9" alt="Capa do Planner de Poupança Inteligente"></div>
@@ -41,14 +52,32 @@ footer{background:#062e25;color:#c4d5cb;padding:25px 0;text-align:center;font-si
 </article>
 <article class="product">
 <div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>COMO SAIR DAS DÍVIDAS</strong><small>PLANO DE 90 DIAS</small></div></div>
-<div class="body"><span class="tag soon">EM PREPARAÇÃO</span><h3>Como Sair das Dívidas em 90 Dias</h3><p>Um livro prático para ajudar a compreender as dívidas, organizar prioridades e construir um plano de recuperação financeira.</p><ul class="features"><li>Conteúdo em desenvolvimento</li><li>Formato digital a definir</li><li>Disponibilidade anunciada nesta loja</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está à venda</small></div><span class="button disabled">Em preparação</span></div></div>
+<div class="body"><span class="tag soon">EM PREPARAÇÃO</span><h3>Como Sair das Dívidas em 90 Dias</h3><p>Livro prático para compreender as dívidas, organizar prioridades e construir um plano de recuperação financeira.</p><ul class="features"><li>Revisão e edição em preparação</li><li>Formato digital a definir</li><li>Disponibilidade anunciada nesta loja</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está à venda</small></div><span class="button disabled">Em preparação</span></div></div>
 </article>
 <article class="product">
-<div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>SALDO POSITIVO</strong><small>GUIA DE FINANÇAS PESSOAIS</small></div></div>
-<div class="body"><span class="tag soon">EM PREPARAÇÃO</span><h3>Saldo Positivo — Livro</h3><p>Um guia de educação financeira para aprender a organizar rendimentos, despesas, poupanças e objetivos.</p><ul class="features"><li>Conteúdo em desenvolvimento</li><li>Formato digital a definir</li><li>Novidades nesta página</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está à venda</small></div><span class="button disabled">Em preparação</span></div></div>
+<div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>SALDO POSITIVO</strong><small>EDUCAÇÃO FINANCEIRA</small></div></div>
+<div class="body"><span class="tag soon">EM PREPARAÇÃO</span><h3>Saldo Positivo — Livro</h3><p>Um guia de educação financeira para aprender a organizar rendimentos, despesas, poupanças e objetivos.</p><ul class="features"><li>Revisão e edição em preparação</li><li>Formatos digitais a definir</li><li>Novidades nesta página</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está à venda</small></div><span class="button disabled">Em preparação</span></div></div>
 </article>
 </div>
-<div class="note"><div class="note-icon">🔒</div><div><h3>Compra e entrega digital</h3><p>O Planner disponível nesta página é vendido através da Gumroad. Depois de o pagamento ser confirmado, a plataforma disponibiliza o acesso ao ficheiro. Os métodos de pagamento apresentados ao comprador dependem do país e das opções suportadas pela Gumroad.</p></div></div>
+</section>
+
+<section class="category" id="ferramentas-premium">
+<div class="category-head"><div><div class="kicker">Organização e gestão</div><h2>Ferramentas Premium</h2><p>Aplicações para acompanhar finanças pessoais e pequenos negócios com mais detalhe.</p></div><span class="tag soon">EM DESENVOLVIMENTO</span></div>
+<div class="product-grid">
+<article class="product"><div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>PLANEAMENTO E RELATÓRIOS</strong><small>PLUS</small></div></div><div class="body"><span class="tag soon">EM DESENVOLVIMENTO</span><h3>Planeamento e Relatórios Plus</h3><p>Organização mensal, gráficos, relatórios e acompanhamento financeiro com suporte a várias moedas.</p><ul class="features"><li>Planeamento mensal</li><li>Gráficos e relatórios</li><li>Exportação de resultados a definir</li></ul><div class="buy"><div class="price">Em breve<small>Preço e acesso por definir</small></div><span class="button disabled">Em preparação</span></div></div></article>
+<article class="product"><div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>PEQUENOS NEGÓCIOS</strong><small>GESTÃO E RESULTADOS</small></div></div><div class="body"><span class="tag soon">EM DESENVOLVIMENTO</span><h3>Negócios e Pequenos Empreendedores</h3><p>Ferramentas para organizar produtos, vendas, custos, despesas e resultados de pequenos negócios.</p><ul class="features"><li>Controlo de vendas e custos</li><li>Organização de produtos</li><li>Relatórios e análises a desenvolver</li></ul><div class="buy"><div class="price">Em breve<small>Preço e acesso por definir</small></div><span class="button disabled">Em preparação</span></div></div></article>
+</div>
+</section>
+
+<section class="category" id="cursos">
+<div class="category-head"><div><div class="kicker">Aprender e aplicar</div><h2>Cursos e materiais de formação</h2><p>Conteúdos para desenvolver conhecimentos financeiros, desde os primeiros passos até à gestão de um negócio.</p></div><span class="tag">FORMAÇÃO</span></div>
+<div class="product-grid">
+<article class="product"><div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>EDUCAÇÃO FINANCEIRA</strong><small>PARA INICIANTES</small></div></div><div class="body"><span class="tag">ACESSO GRATUITO</span><h3>Educação Financeira para Iniciantes</h3><p>Curso introdutório com módulos, exemplos e exercícios para compreender os fundamentos da organização financeira.</p><ul class="features"><li>Conteúdo de aprendizagem gratuito</li><li>Módulos e exercícios</li><li>Acesso online</li></ul><div class="buy"><div class="price">Gratuito<small>Curso disponível no portal</small></div><a class="button" href="../academia/educacao-financeira.html">Começar curso →</a></div></div></article>
+<article class="product"><div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>SAIR DAS DÍVIDAS</strong><small>PLANO DE 90 DIAS</small></div></div><div class="body"><span class="tag soon">PLANEADO</span><h3>Como Sair das Dívidas em 90 Dias</h3><p>Formação prática para estruturar prioridades, organizar pagamentos e criar hábitos financeiros sustentáveis.</p><ul class="features"><li>Conteúdo em preparação</li><li>Formato e preço por definir</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está disponível</small></div><span class="button disabled">Em preparação</span></div></div></article>
+<article class="product"><div class="cover"><div class="cover-placeholder"><small>SALDO POSITIVO</small><strong>GESTÃO FINANCEIRA</strong><small>PEQUENOS NEGÓCIOS</small></div></div><div class="body"><span class="tag soon">PLANEADO</span><h3>Gestão Financeira para Pequenos Negócios</h3><p>Formação para compreender custos, preços, fluxo de caixa, vendas e resultados de uma atividade comercial.</p><ul class="features"><li>Conteúdo planeado</li><li>Formato e preço por definir</li></ul><div class="buy"><div class="price">Em breve<small>Ainda não está disponível</small></div><span class="button disabled">Em preparação</span></div></div></article>
+</div>
+</section>
+<div class="note"><div class="note-icon">🔒</div><div><h3>Compra e entrega digital</h3><p>O Planner de Poupança Inteligente é vendido através da Gumroad. Depois da confirmação do pagamento, a plataforma disponibiliza o ficheiro ao comprador. Os outros produtos só terão botão de compra quando estiverem concluídos e configurados para venda.</p></div></div>
 <section class="help"><div><h2>Queres explorar antes de comprar?</h2><p>Visita as ferramentas gratuitas e a Academia Financeira do Saldo Positivo. Podes começar a aprender e organizar as tuas finanças sem custos.</p></div><a href="../#gratuitas">Explorar ferramentas gratuitas →</a></section>
 </main>
 <footer><div class="container">© <span id="year"></span> Saldo Positivo Digital · <a href="../">Voltar ao portal principal</a></div></footer>
