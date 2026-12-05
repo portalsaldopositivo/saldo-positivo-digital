@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073f32">
+<title>A minha conta | Saldo Positivo Digital</title>
+<style>
+:root{--green:#073f32;--green2:#0b6049;--gold:#d8ad52;--cream:#fbf9f3;--ink:#18352d;--muted:#68786f;--line:#e5e8e1}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+header{background:var(--green);color:white;padding:16px 4%}header a{color:white;text-decoration:none;font-weight:800}
+main{width:min(980px,92%);margin:42px auto}.intro{text-align:center;margin-bottom:26px}.intro h1{color:var(--green);font-size:clamp(28px,5vw,40px);margin:0 0 8px}.intro p{color:var(--muted);margin:0}
+.panel{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #08372b12}
+.info{background:linear-gradient(145deg,#073f32,#0b6049);color:white;padding:34px}.info h2{font-size:25px;margin:0 0 12px}.info p{color:#dcebe3}.info ul{padding-left:20px;color:#e8f0eb}.form-area{padding:30px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs button{flex:1;border:1px solid var(--line);background:#f7f8f4;padding:11px;border-radius:10px;font-weight:700;color:var(--green);cursor:pointer}.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #ccd5cd;border-radius:10px;font:inherit;outline-color:var(--green2)}.primary{width:100%;border:0;background:var(--gold);color:var(--green);padding:14px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:18px}.secondary{border:1px solid var(--line);background:white;padding:10px 14px;border-radius:20px;color:var(--green);font-weight:700;cursor:pointer}
+.message{margin-top:14px;padding:12px;border-radius:10px;font-size:13px;display:none}.message.show{display:block}.message.error{background:#fff0ee;color:#9c3027}.message.success{background:#eaf6ed;color:#17613d}.muted{font-size:12px;color:var(--muted);margin-top:12px}.account{display:none}.account.show{display:block}.account-email{font-weight:800;color:var(--green);overflow-wrap:anywhere}.hidden{display:none!important}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.panel{grid-template-columns:1fr}.info{padding:25px}.form-area{padding:24px}.intro{text-align:left}}
+</style>
+</head>
+<body>
+<header><a href="../">← SALDO POSITIVO DIGITAL</a></header>
+<main>
+  <div class="intro"><h1>A tua conta</h1><p>Cria a tua conta gratuita para acompanhar os teus pedidos e, futuramente, as tuas compras e subscrições.</p></div>
+  <section class="panel">
+    <aside class="info">
+      <h2>Um espaço só teu</h2>
+      <p>A conta Saldo Positivo será o teu ponto de acesso aos serviços e produtos digitais.</p>
+      <ul><li>Dados de conta protegidos por autenticação</li><li>Acompanhamento de pedidos, quando disponível</li><li>Histórico de compras e subscrições numa fase posterior</li></ul>
+      <p><strong>Nota:</strong> criar uma conta é gratuito. Nenhum pagamento ou subscrição é ativado nesta etapa.</p>
+    </aside>
+    <div class="form-area">
+      <div id="authForms">
+        <div class="tabs">
+          <button type="button" id="loginTab" class="active">Entrar</button>
+          <button type="button" id="signupTab">Criar conta</button>
+        </div>
+        <form id="authForm">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="teuemail@exemplo.com">
+          <label for="password">Palavra-passe</label>
+          <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
+          <button class="primary" id="submitBtn" type="submit">Entrar na minha conta</button>
+        </form>
+        <button type="button" class="secondary" id="forgotBtn" style="margin-top:12px">Esqueci-me da palavra-passe</button>
+        <p class="muted" id="formHint">Se ainda não tens conta, escolhe “Criar conta”.</p>
+      </div>
+      <div id="accountView" class="account">
+        <h2>Bem-vinda ao Saldo Positivo!</h2>
+        <p>A sessão está iniciada com:</p>
+        <p class="account-email" id="accountEmail"></p>
+        <p class="muted">Nesta primeira fase, estamos a testar o acesso. O painel de encomendas, ficheiros e subscrições será ligado depois de validarmos os pagamentos e as permissões.</p>
+        <button type="button" class="primary" id="signOutBtn">Terminar sessão</button>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Saldo Positivo Digital · Conta gratuita</footer>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL = "https://sngotvozjhmhorwvilfp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mgRhsaFPmzWdjK35jPPbvA_Ev2crm0M";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const form = document.getElementById("authForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const submitBtn = document.getElementById("submitBtn");
+const forgotBtn = document.getElementById("forgotBtn");
+const message = document.getElementById("message");
+const authForms = document.getElementById("authForms");
+const accountView = document.getElementById("accountView");
+const accountEmail = document.getElementById("accountEmail");
+let mode = "login";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function showMessage(text, type="success") {
+  message.textContent = text;
+  message.className = "message show " + type;
+}
+function setMode(nextMode) {
+  mode = nextMode;
+  const signup = mode === "signup";
+  loginTab.classList.toggle("active", !signup);
+  signupTab.classList.toggle("active", signup);
+  submitBtn.textContent = signup ? "Criar a minha conta" : "Entrar na minha conta";
+  forgotBtn.classList.toggle("hidden", signup);
+  passwordInput.autocomplete = signup ? "new-password" : "current-password";
+  document.getElementById("formHint").textContent = signup
+    ? "Após o registo, verifica a tua caixa de e-mail para confirmar o endereço."
+    : "Se ainda não tens conta, escolhe “Criar conta”.";
+  message.className = "message";
+}
+loginTab.addEventListener("click", () => setMode("login"));
+signupTab.addEventListener("click", () => setMode("signup"));
+
+async function showSession(session) {
+  if (session?.user) {
+    authForms.classList.add("hidden");
+    accountView.classList.add("show");
+    accountEmail.textContent = session.user.email || "E-mail confirmado";
+  } else {
+    accountView.classList.remove("show");
+    authForms.classList.remove("hidden");
+  }
+}
+const { data: initialData } = await supabase.auth.getSession();
+await showSession(initialData.session);
+supabase.auth.onAuthStateChange((_event, session) => { showSession(session); });
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message.className = "message";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "A processar…";
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  try {
+    if (mode === "signup") {
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { emailRedirectTo: "https://portalsaldopositivo.github.io/saldo-positivo-digital/conta/" }
+      });
+      if (error) throw error;
+      if (data.session) {
+        await showSession(data.session);
+        showMessage("Conta criada e sessão iniciada.", "success");
+      } else {
+        showMessage("Registo iniciado. Abre o e-mail que enviámos e confirma o teu endereço antes de entrares.", "success");
+      }
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await showSession(data.session);
+      showMessage("Sessão iniciada com sucesso.", "success");
+    }
+  } catch (error) {
+    showMessage(error.message || "Não foi possível concluir. Confirma os dados e tenta novamente.", "error");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = mode === "signup" ? "Criar a minha conta" : "Entrar na minha conta";
+  }
+});
+
+forgotBtn.addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+  if (!email) {
+    showMessage("Escreve primeiro o teu e-mail no campo acima.", "error");
+    return;
+  }
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://portalsaldopositivo.github.io/saldo-positivo-digital/conta/"
+  });
+  if (error) showMessage(error.message, "error");
+  else showMessage("Se o endereço estiver registado, receberás uma mensagem com instruções para redefinir a palavra-passe.", "success");
+});
+
+document.getElementById("signOutBtn").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) showMessage(error.message, "error");
+  else showMessage("Terminaste a sessão.", "success");
+});
+</script>
+</body>
+</html>
