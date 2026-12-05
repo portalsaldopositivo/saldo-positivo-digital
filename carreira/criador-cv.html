@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073f32">
+<meta name="description" content="Cria gratuitamente um currículo profissional ou para primeiro emprego no Saldo Positivo Digital. Preenche, pré-visualiza e guarda em PDF.">
+<title>Criador de Currículos | Saldo Positivo</title>
+<style>
+:root{--g:#073f32;--g2:#0b6049;--gold:#d8ad52;--bg:#f6f7f2;--ink:#20372e;--muted:#65756d;--line:#dfe6df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,94%);margin:auto}
+header{background:var(--g);color:#fff;padding:15px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.6px}.brand small{display:block;color:#e8ca83;font-size:10px;letter-spacing:1.8px}.back{font-size:12px;border:1px solid #ffffff66;border-radius:22px;padding:8px 12px}
+.hero{background:linear-gradient(115deg,#073f32,#0b6049);color:white;padding:35px 0}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#e8ca83;font-weight:900}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.12;margin:8px 0}.hero p{margin:0;color:#e0eee7;max-width:700px;font-size:14px}
+main{padding:25px 0 55px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 26px #153d2a0b}.panel h2{font-size:19px;color:var(--g);margin:0 0 5px}.intro{font-size:12px;color:var(--muted);margin:0 0 17px}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 18px}.switch button{border:1px solid var(--line);border-radius:10px;padding:12px 9px;background:#f7f8f4;color:var(--g);font-weight:800;cursor:pointer}.switch button.active{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:800;color:#42574d}input,textarea{width:100%;border:1px solid #d9e1da;border-radius:9px;padding:10px 11px;font:13px Arial;color:var(--ink);background:#fff;outline:none}input:focus,textarea:focus{border-color:var(--g2);box-shadow:0 0 0 3px #0b604915}textarea{min-height:82px;resize:vertical}.hint{font-size:10px;color:#7b8981}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:24px;padding:11px 16px;font-size:12px;font-weight:900;cursor:pointer;background:var(--gold);color:var(--g)}.btn.secondary{background:#edf3ee;color:var(--g);border:1px solid #d8e5da}.privacy{font-size:10px;color:#6b786f;margin-top:13px;background:#f5f7f2;padding:10px;border-radius:8px}
+.preview-wrap{position:sticky;top:15px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.preview-head h2{font-size:18px;color:var(--g);margin:0}.paper{background:#fff;min-height:690px;border:1px solid #e2e5df;box-shadow:0 8px 28px #183d2b12;padding:32px 34px;color:#26382f}.cv-head{border-bottom:3px solid var(--gold);padding-bottom:16px;margin-bottom:18px}.cv-head h1{font-size:25px;line-height:1.1;margin:0 0 6px;color:var(--g);overflow-wrap:anywhere}.cv-role{font-size:12px;color:#9a742b;font-weight:800;text-transform:uppercase;letter-spacing:1px}.cv-contact{font-size:10px;color:#627168;margin-top:9px;overflow-wrap:anywhere}.cv-section{margin:16px 0}.cv-section h3{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--g);border-bottom:1px solid #dfe7df;padding-bottom:5px;margin:0 0 7px}.cv-section p{font-size:11px;white-space:pre-line;margin:0;color:#405248;overflow-wrap:anywhere}.cv-section.empty{display:none}.foot{font-size:10px;color:#7b8981;margin-top:12px}
+footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:500px}}
+@media(max-width:500px){.panel{padding:15px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.paper{padding:23px 20px}.cv-head h1{font-size:22px}.top{align-items:flex-start}}
+@media print{body{background:#fff}.no-print,header,.hero,footer,.form-panel,.preview-head,.foot{display:none!important}main{padding:0}.wrap{width:100%}.layout{display:block}.preview-wrap{position:static}.panel{border:0;box-shadow:none;padding:0}.paper{border:0;box-shadow:none;min-height:0;padding:12mm 14mm;width:100%;color:#111}.cv-head h1,.cv-section h3{color:#073f32}.cv-section p{color:#222}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<header class="no-print"><div class="wrap top"><a class="brand" href="../index.html">SALDO POSITIVO<small>CARREIRA & OPORTUNIDADES</small></a><a class="back" href="index.html">← Voltar à Carreira</a></div></header>
+<section class="hero no-print"><div class="wrap"><div class="eyebrow">Ferramenta gratuita</div><h1>Cria o teu currículo</h1><p>Escolhe o modelo, preenche os teus dados e acompanha a pré-visualização. No fim, usa a opção de imprimir e escolhe “Guardar como PDF”.</p></div></section>
+<main><div class="wrap layout">
+<section class="panel form-panel no-print">
+<h2>1. Preenche os teus dados</h2><p class="intro">Podes alterar os campos sempre que quiseres. Os dados são usados apenas nesta página.</p>
+<div class="switch" role="group" aria-label="Tipo de currículo"><button type="button" id="proBtn" class="active" aria-pressed="true">CV profissional</button><button type="button" id="firstBtn" aria-pressed="false">Primeiro emprego</button></div>
+<div class="grid">
+<div class="field full"><label for="name">Nome completo *</label><input id="name" placeholder="Ex.: Ana Manuel" autocomplete="name"></div>
+<div class="field full"><label for="role">Cargo ou área pretendida</label><input id="role" placeholder="Ex.: Assistente administrativa"></div>
+<div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="nome@email.com" autocomplete="email"></div>
+<div class="field"><label for="phone">Telefone</label><input id="phone" placeholder="+244 ..."></div>
+<div class="field full"><label for="location">Cidade e país</label><input id="location" placeholder="Ex.: Luanda, Angola"></div>
+<div class="field full"><label id="profileLabel" for="profile">Perfil profissional</label><textarea id="profile" placeholder="Resume a tua experiência, pontos fortes e objetivo profissional."></textarea><span class="hint" id="profileHint">Escreve um resumo verdadeiro e direto, de 3 a 5 linhas.</span></div>
+<div class="field full"><label id="experienceLabel" for="experience">Experiência profissional</label><textarea id="experience" placeholder="Cargo — Empresa/organização — período&#10;Principais tarefas e resultados."></textarea><span class="hint" id="experienceHint">Se não tiveres experiência formal, podes incluir atividades relevantes e reais.</span></div>
+<div class="field full"><label for="education">Formação académica</label><textarea id="education" placeholder="Curso ou nível de ensino — Instituição — ano"></textarea></div>
+<div class="field full"><label for="skills">Competências</label><textarea id="skills" placeholder="Ex.: atendimento ao cliente, organização, informática..."></textarea></div>
+<div class="field full"><label for="courses">Formações e certificados complementares</label><textarea id="courses" placeholder="Nome da formação — instituição — ano. Inclui apenas formações concluídas ou identifica as que estão em curso."></textarea></div>
+<div class="field full"><label for="languages">Idiomas</label><textarea id="languages" placeholder="Ex.: Português — fluente; Inglês — básico"></textarea></div>
+</div>
+<div class="actions"><button class="btn" type="button" id="printBtn">Guardar / imprimir PDF</button><button class="btn secondary" type="button" id="clearBtn">Limpar formulário</button></div>
+<div class="privacy">Privacidade: não introduzas números de documentos, morada completa, dados bancários ou outras informações sensíveis. O formulário não envia os teus dados para o portal nem os guarda num servidor.</div>
+</section>
+<section class="preview-wrap">
+<div class="preview-head no-print"><h2>2. Pré-visualização</h2><span class="hint">Atualiza enquanto escreves</span></div>
+<article class="panel paper" id="cv">
+<div class="cv-head"><h1 id="outName">O teu nome completo</h1><div class="cv-role" id="outRole">Área ou cargo pretendido</div><div class="cv-contact" id="outContact">E-mail · Telefone · Cidade e país</div></div>
+<section class="cv-section" id="profileSection"><h3 id="outProfileTitle">Perfil profissional</h3><p id="outProfile">Apresenta aqui um resumo breve do teu percurso e dos teus objetivos.</p></section>
+<section class="cv-section" id="experienceSection"><h3 id="outExperienceTitle">Experiência profissional</h3><p id="outExperience">As tuas experiências e responsabilidades aparecerão aqui.</p></section>
+<section class="cv-section" id="educationSection"><h3>Formação académica</h3><p id="outEducation">A tua formação aparecerá aqui.</p></section>
+<section class="cv-section" id="skillsSection"><h3>Competências</h3><p id="outSkills">As tuas competências aparecerão aqui.</p></section>
+<section class="cv-section" id="coursesSection"><h3>Formações complementares</h3><p id="outCourses">As tuas formações aparecerão aqui.</p></section>
+<section class="cv-section" id="languagesSection"><h3>Idiomas</h3><p id="outLanguages">Os teus idiomas aparecerão aqui.</p></section>
+</article><p class="foot no-print">Dica: antes de enviar, revê ortografia, contactos e datas. Adapta o currículo à oportunidade a que te candidatas.</p>
+</section>
+</div></main>
+<footer class="no-print">© <span id="year"></span> Saldo Positivo Digital · Ferramenta gratuita de carreira</footer>
+<script>
+(function(){
+const fields=['name','role','email','phone','location','profile','experience','education','skills','courses','languages'];
+const labels={professional:{profile:'Perfil profissional',experience:'Experiência profissional',profileHint:'Escreve um resumo verdadeiro e direto, de 3 a 5 linhas.',experienceHint:'Se não tiveres experiência formal, podes incluir atividades relevantes e reais.',profilePlaceholder:'Resume a tua experiência, pontos fortes e objetivo profissional.',experiencePlaceholder:'Cargo — Empresa/organização — período\\nPrincipais tarefas e resultados.'},first:{profile:'Objetivo profissional',experience:'Experiências e atividades relevantes',profileHint:'Indica a área em que procuras começar e o que podes oferecer.',experienceHint:'Podes incluir projetos escolares, voluntariado, ajuda em negócio familiar ou outras responsabilidades reais.',profilePlaceholder:'Ex.: Procuro uma oportunidade para iniciar a minha carreira na área de...',experiencePlaceholder:'Atividade ou projeto — organização — período\\nO que fizeste e que competências desenvolveste.'}};
+let mode='professional';
+const $=id=>document.getElementById(id);
+function value(id){return $(id).value.trim()}
+function put(id,text,placeholder){$(id).textContent=text||placeholder}
+function update(){
+put('outName',value('name'),'O teu nome completo');put('outRole',value('role'),'Área ou cargo pretendido');
+const contact=[value('email'),value('phone'),value('location')].filter(Boolean).join(' · ');put('outContact',contact,'E-mail · Telefone · Cidade e país');
+const map=[['profile','outProfile','profileSection','Escreve um breve resumo.'],['experience','outExperience','experienceSection','Descreve as tuas experiências ou atividades.'],['education','outEducation','educationSection','Indica a tua formação.'],['skills','outSkills','skillsSection','Indica as tuas competências.'],['courses','outCourses','coursesSection','Indica as formações complementares.'],['languages','outLanguages','languagesSection','Indica os idiomas.']];
+map.forEach(([input,out,section,empty])=>{put(out,value(input),empty);$(section).classList.toggle('empty',!value(input));});
+}
+function setMode(next){
+mode=next;const first=mode==='first';
+$('proBtn').classList.toggle('active',!first);$('firstBtn').classList.toggle('active',first);
+$('proBtn').setAttribute('aria-pressed',String(!first));$('firstBtn').setAttribute('aria-pressed',String(first));
+$('profileLabel').textContent=labels[mode].profile;$('experienceLabel').textContent=labels[mode].experience;
+$('outProfileTitle').textContent=labels[mode].profile;$('outExperienceTitle').textContent=labels[mode].experience;
+$('profileHint').textContent=labels[mode].profileHint;$('experienceHint').textContent=labels[mode].experienceHint;
+$('profile').placeholder=labels[mode].profilePlaceholder;$('experience').placeholder=labels[mode].experiencePlaceholder;update();
+}
+fields.forEach(id=>$(id).addEventListener('input',update));
+$('proBtn').addEventListener('click',()=>setMode('professional'));$('firstBtn').addEventListener('click',()=>setMode('first'));
+$('printBtn').addEventListener('click',()=>{if(!value('name')){alert('Preenche o teu nome antes de guardar o currículo.');$('name').focus();return;}window.print();});
+$('clearBtn').addEventListener('click',()=>{if(!confirm('Queres apagar todos os dados preenchidos?'))return;fields.forEach(id=>$(id).value='');setMode('professional');update();});
+$('year').textContent=new Date().getFullYear();update();
+})();
+</script>
+</body></html>
