@@ -40,16 +40,16 @@ footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size
 </head>
 <body>
 <header class="no-print"><div class="wrap top"><a class="brand" href="../index.html">SALDO POSITIVO<small>CARREIRA & OPORTUNIDADES</small></a><a class="back" href="index.html">← Voltar à Carreira</a></div></header>
-<section class="hero no-print"><div class="wrap"><div class="eyebrow">Modelos gratuitos e premium</div><h1>Cria o teu currículo</h1><p>Escolhe entre CV Simples (Clássico + Moderno) ou CV Primeiro Emprego. Cada categoria tem 7 designs: 3 gratuitos e 4 premium, que podem ser pré-visualizados antes da compra.</p></div></section>
+<section class="hero no-print"><div class="wrap"><div class="eyebrow">Modelos gratuitos e premium</div><h1>Cria o teu currículo</h1><p>Escolhe entre CV Profissional ou CV Primeiro Emprego. Cada categoria tem 7 designs: 3 gratuitos e 4 premium, que podem ser pré-visualizados antes da compra.</p></div></section>
 <main><div class="wrap layout">
 <section class="panel form-panel no-print">
 <h2>1. Preenche os teus dados</h2><p class="intro">Podes alterar os campos sempre que quiseres. Os dados são usados apenas nesta página.</p>
-<div class="switch" role="group" aria-label="Conteúdo do currículo"><button type="button" id="proBtn" class="active" aria-pressed="true">CV profissional</button><button type="button" id="firstBtn" aria-pressed="false">Primeiro emprego</button></div>
+<div class="switch" role="group" aria-label="Conteúdo do currículo"><button type="button" id="proBtn" class="active" aria-pressed="true">CV Profissional</button><button type="button" id="firstBtn" aria-pressed="false">Primeiro emprego</button></div>
 <div class="field full" style="margin-bottom:15px">
 <label for="templateSelect">Escolhe o design do teu CV</label>
 <select id="templateSelect" style="width:100%;border:1px solid #d9e1da;border-radius:9px;padding:11px;background:white;color:var(--ink);font-weight:700"></select>
 <span class="hint" id="templateHint">Cada categoria tem 7 designs diferentes: 3 gratuitos e 4 premium para pré-visualizar.</span>
-<div class="privacy" id="priceInfo">CV Simples Clássico + Moderno: 3 designs gratuitos. Os outros 4 custam 700 Kz para descarregar em PDF ou imprimir.</div>
+<div class="privacy" id="priceInfo">CV Profissional: 3 designs gratuitos. Os outros 4 custam 700 Kz para descarregar em PDF ou imprimir.</div>
 </div>
 <div class="grid">
 <div class="field full"><label for="name">Nome completo *</label><input id="name" placeholder="Ex.: Ana Manuel" autocomplete="name"></div>
@@ -111,7 +111,7 @@ select.innerHTML=names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').
 select.value='0';
 $('priceInfo').textContent=mode==='first'
 ?'CV Primeiro Emprego: 3 designs gratuitos. Os outros 4 custam 500 Kz para descarregar em PDF ou imprimir.'
-:'CV Simples Clássico + Moderno: 3 designs gratuitos. Os outros 4 custam 700 Kz para descarregar em PDF ou imprimir.';
+:'CV Profissional: 3 designs gratuitos. Os outros 4 custam 700 Kz para descarregar em PDF ou imprimir.';
 setTemplate(0);
 }
 $('templateSelect').addEventListener('change',e=>setTemplate(Number(e.target.value)));
