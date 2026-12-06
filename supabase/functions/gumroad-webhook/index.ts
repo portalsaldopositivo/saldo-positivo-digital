@@ -34,10 +34,9 @@ function cleanEmail(value: unknown): string {
 
 async function gumroadGet(resource: string, id: string, token: string) {
   const url = new URL(`https://api.gumroad.com/v2/${resource}/${encodeURIComponent(id)}`);
-  const response = await fetch(url, {
-    method: "GET",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  // Gumroad API v2 authenticates with access_token as a query parameter.
+  url.searchParams.set("access_token", token);
+  const response = await fetch(url, { method: "GET" });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data?.success !== true) {
     throw new Error(`Gumroad API verification failed for ${resource}.`);
