@@ -6,3 +6,6 @@ verify_jwt = false
 
 [functions.cv-admin]
 verify_jwt = true
+
+[functions.admin-core]
+verify_jwt = true
