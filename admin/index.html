@@ -10,18 +10,58 @@
 <section id="loginPanel" class="panel"><h2>Acesso seguro</h2><form id="loginForm"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><br><button type="submit">Entrar</button></form></section>
 <section id="appPanel" class="hidden">
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>Resumo do portal</h2><div><button id="refresh">Atualizar</button><button id="logout">Terminar sessão</button></div></div><div id="metrics" class="grid"></div></div>
-<div class="panel"><div id="tabs"><button class="tab active" data-action="orders">Encomendas</button><button class="tab" data-action="cv_orders">Currículos</button><button class="tab" data-action="products">Produtos</button><button class="tab" data-action="services">Serviços</button><button class="tab" data-action="subscriptions">Subscrições</button><button class="tab" data-action="audit">Auditoria</button></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"><tr><td>A carregar…</td></tr></tbody></table></div><p class="muted" id="tableHint">Consulta apenas. Confirmação de pagamentos e alterações críticas serão realizadas em fluxos específicos, com validação adicional.</p></div>
+<div class="panel" id="draftPanel">
+<h2>Gestão de produtos — rascunhos</h2>
+<p>Cria e edita propostas sem alterar o catálogo publicado. Submete para aprovação; mesmo depois de aprovadas, continuam por publicar.</p>
+<form id="draftForm">
+<input type="hidden" id="draftId">
+<label for="draftName">Nome do produto</label><input id="draftName" required maxlength="120" placeholder="Ex.: Planner de Organização Financeira">
+<label for="draftSlug">Identificador (slug)</label><input id="draftSlug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="exemplo-produto">
+<label for="draftType">Tipo</label><select id="draftType" style="display:block;padding:11px;border:1px solid #ccd7ce;border-radius:9px"><option value="digital">Digital</option><option value="service">Serviço</option><option value="tool">Ferramenta</option><option value="course">Curso</option></select>
+<label for="draftDescription">Descrição</label><textarea id="draftDescription" rows="3" style="width:100%;max-width:700px;padding:12px;border:1px solid #ccd7ce;border-radius:9px;font:inherit"></textarea>
+<div class="grid"><div><label for="draftUsd">Preço USD (opcional)</label><input id="draftUsd" type="number" min="0" step="0.01"></div><div><label for="draftAoa">Preço AOA (opcional)</label><input id="draftAoa" type="number" min="0" step="0.01"></div></div>
+<label for="draftGumroad">Link Gumroad (opcional)</label><input id="draftGumroad" type="url" placeholder="https://...">
+<button type="submit">Guardar rascunho</button><button type="button" id="draftClear" class="tab">Limpar formulário</button>
+</form><p class="muted">Apenas a conta principal pode aprovar ou rejeitar. Não existe publicação automática.</p>
+</div>
+<div class="panel"><div id="tabs"><button class="tab active" data-action="orders">Encomendas</button><button class="tab" data-action="cv_orders">Currículos</button><button class="tab" data-action="products">Produtos</button><button class="tab" data-action="product_drafts">Rascunhos</button><button class="tab" data-action="services">Serviços</button><button class="tab" data-action="subscriptions">Subscrições</button><button class="tab" data-action="audit">Auditoria</button></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"><tr><td>A carregar…</td></tr></tbody></table></div><p class="muted" id="tableHint">Consulta apenas. Confirmação de pagamentos e alterações críticas serão realizadas em fluxos específicos, com validação adicional.</p></div>
 </section></main>
 <script>
 (()=>{const URL="https://sngotvozjhmhorwvilfp.supabase.co",KEY="sb_publishable_mgRhsaFPmzWdjK35jPPbvA_Ev2crm0M",sb=window.supabase.createClient(URL,KEY);const $=id=>document.getElementById(id);let current="orders";
 function note(t,bad=false){$("notice").textContent=t;$("notice").style.background=bad?"#fff0ed":"#f6f1e3";$("notice").style.color=bad?"#9b3328":"#66552b"}
 function cell(v){if(v===null||v===undefined)return "—";if(typeof v==="object")return JSON.stringify(v);return String(v)}
-function renderTable(rows){const cols=rows.length?Object.keys(rows[0]):[];$("thead").replaceChildren();$("tbody").replaceChildren();const hr=document.createElement("tr");cols.forEach(c=>{const th=document.createElement("th");th.textContent=c;hr.append(th)});$("thead").append(hr);if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=Math.max(cols.length,1);td.textContent="Sem registos para apresentar.";tr.append(td);$("tbody").append(tr);return}rows.forEach(row=>{const tr=document.createElement("tr");cols.forEach(c=>{const td=document.createElement("td");td.textContent=cell(row[c]);tr.append(td)});$("tbody").append(tr)})}
+function renderTable(rows){const cols=rows.length?Object.keys(rows[0]):[];$("thead").replaceChildren();$("tbody").replaceChildren();const hr=document.createElement("tr");cols.forEach(c=>{const th=document.createElement("th");th.textContent=c;hr.append(th)});if(current==="product_drafts"){const th=document.createElement("th");th.textContent="Ações";hr.append(th)}$("thead").append(hr);if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=Math.max(cols.length+(current==="product_drafts"?1:0),1);td.textContent="Sem registos para apresentar.";tr.append(td);$("tbody").append(tr);return}rows.forEach(row=>{const tr=document.createElement("tr");cols.forEach(c=>{const td=document.createElement("td");td.textContent=cell(row[c]);tr.append(td)});if(current==="product_drafts"){const td=document.createElement("td");const add=(label,act)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.draftAction=act;b.dataset.id=row.id;td.append(b)};if(["draft","rejected"].includes(row.status)){add("Editar","edit");add("Submeter","submit")}if(row.status==="pending_approval"){add("Aprovar","approve");add("Rejeitar","reject")}tr.append(td)}$("tbody").append(tr)})}
 async function call(body){const {data,error}=await sb.functions.invoke("admin-core",{body});if(error)throw error;if(data?.error)throw Error(data.error);return data}
 async function loadOverview(){const d=await call({action:"overview"});const m=d.metrics;const items=[["Encomendas",m.orders_total],["Encomendas CV",m.cv_orders_total],["Produtos ativos",m.products_active+" / "+m.products_total],["Serviços em aberto",m.services_open],["Subscrições ativas",m.subscriptions_active],["Perfil administrativo",d.role]];$("metrics").replaceChildren();items.forEach(([label,value])=>{const box=document.createElement("div");box.className="metric";const strong=document.createElement("strong");strong.textContent=value;const span=document.createElement("span");span.textContent=label;box.append(strong,span);$("metrics").append(box)})}
-async function loadTable(action){current=action;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.action===action));note("A carregar "+action.replace("_"," ")+"…");const d=await call({action});const key={orders:"orders",cv_orders:"cv_orders",products:"products",services:"requests",subscriptions:"subscriptions",audit:"audit"}[action];renderTable(d[key]||[]);note("Dados atualizados. Esta área é de consulta; não altera pagamentos nem dados bancários.")}
+async function loadTable(action){current=action;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.action===action));note("A carregar "+action.replace("_"," ")+"…");const d=await call({action});const key={orders:"orders",cv_orders:"cv_orders",products:"products",product_drafts:"drafts",services:"requests",subscriptions:"subscriptions",audit:"audit"}[action];renderTable(d[key]||[]);note("Dados atualizados. Esta área é de consulta; não altera pagamentos nem dados bancários.")}
 async function show(){const {data}=await sb.auth.getSession();const active=!!data.session;$("loginPanel").classList.toggle("hidden",active);$("appPanel").classList.toggle("hidden",!active);if(active){try{await loadOverview();await loadTable(current)}catch(e){note(e.message||"Acesso indisponível.",true)}}}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){note(error.message,true);return}show()});
+
+function clearDraft(){ $("draftForm").reset(); $("draftId").value=""; }
+$("draftClear").addEventListener("click",clearDraft);
+$("draftForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  const product={id:$("draftId").value||null,name:$("draftName").value.trim(),slug:$("draftSlug").value.trim().toLowerCase(),product_type:$("draftType").value,description:$("draftDescription").value,price_usd:$("draftUsd").value,price_aoa:$("draftAoa").value,gumroad_url:$("draftGumroad").value.trim()};
+  await call({action:"save_product_draft",product});
+  clearDraft(); await loadTable("product_drafts"); note("Rascunho guardado. Ainda não está publicado.");
+ }catch(err){note(err.message||"Não foi possível guardar o rascunho.",true)}
+});
+$("tbody").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-draft-action]"); if(!b)return;
+ const id=b.dataset.id, action=b.dataset.draftAction;
+ try{
+  if(action==="edit"){
+   const d=await call({action:"product_drafts"}); const p=(d.drafts||[]).find(x=>x.id===id); if(!p)throw Error("Rascunho não encontrado.");
+   $("draftId").value=p.id;$("draftName").value=p.name;$("draftSlug").value=p.slug;$("draftType").value=p.product_type;$("draftDescription").value=p.description||"";$("draftUsd").value=p.price_usd??"";$("draftAoa").value=p.price_aoa??"";$("draftGumroad").value=p.gumroad_url||"";window.scrollTo({top:0,behavior:"smooth"});
+  } else if(action==="submit"){
+   await call({action:"submit_product_draft",id}); await loadTable("product_drafts");
+  } else if(action==="approve"||action==="reject"){
+   const noteText=prompt("Nota da revisão (opcional):")||"";
+   await call({action:"review_product_draft",id,decision:action==="approve"?"approved":"rejected",note:noteText}); await loadTable("product_drafts");
+  }
+ }catch(err){note(err.message||"A operação não foi concluída.",true)}
+});
 $("logout").onclick=async()=>{await sb.auth.signOut();show()};$("refresh").onclick=async()=>{try{await loadOverview();await loadTable(current)}catch(e){note(e.message,true)}};
 $("tabs").addEventListener("click",async e=>{const b=e.target.closest("[data-action]");if(!b)return;try{await loadTable(b.dataset.action)}catch(err){note(err.message,true)}});
 sb.auth.onAuthStateChange(()=>show());show()})();
