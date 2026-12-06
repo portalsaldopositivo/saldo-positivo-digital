@@ -30,11 +30,11 @@ As funções usam as variáveis geridas pelo Supabase: `SUPABASE_URL` e `SUPABAS
 Abrir `https://portalsaldopositivo.github.io/saldo-positivo-digital/carreira/assistente-encomendas.html` e iniciar sessão com a conta cujo UUID foi autorizado.
 
 ## 5. Teste obrigatório
-Criar uma encomenda de teste no portal, verificar que aparece no painel, confirmar apenas depois de verificar o crédito real no banco, e validar o código de entrega no criador de CV. Confirmar que o mesmo código não pode ser usado duas vezes.
+Criar uma encomenda de teste no portal, verificar que aparece no painel, confirmar apenas depois de verificar o crédito real no banco, e validar o código de entrega no criador de CV. Confirmar que o código só libera o modelo correspondente e não libera qualquer outro modelo.
 
 ## Funcionamento
 - As referências de encomenda têm o formato `SP-CV-XXXXX`.
-- O código de entrega tem o formato `ENT-XXXXXXXX` e é de utilização única.
+- O código de entrega tem o formato `ENT-XXXXXXXX` e identifica a entrega do modelo comprado; o mesmo cliente pode voltar a validar o código para reabrir esse modelo no dispositivo.
 - O cliente escolhe um dos oito modelos premium disponíveis e a função determina o preço no servidor (700 Kz profissional; 500 Kz primeiro emprego).
 - A confirmação bancária é sempre manual. O sistema não interpreta comprovativos nem consulta a conta bancária.
 - A função de criação guarda apenas o número WhatsApp de contacto e os dados do modelo/encomenda. Não guarda nome, e-mail ou dados do currículo.
