@@ -33,11 +33,11 @@ cliente:{title:"Pacote Comércio, logística e negócios",price:"4.000 Kz",descr
 limpeza:{title:"Pacote Limpeza e agricultura",price:"3.500 Kz",description:"Preparação para limpeza, serviços domésticos, hotelaria operacional e manutenção de espaços.",items:["CV claro, valorizando experiência prática verdadeira","Carta de apresentação para a função","Competências de higiene, organização e segurança","Perguntas de entrevista e respostas-modelo","Orientação e checklist para procurar oportunidades"]},
 agricultura:{title:"Pacote Limpeza e agricultura",price:"3.500 Kz",description:"Preparação para funções agrícolas, viveiros, jardinagem e apoio ambiental.",items:["CV claro, valorizando tarefas e experiência prática","Carta de apresentação para a área","Competências de cultivo, organização e segurança relevantes","Perguntas de entrevista e respostas-modelo","Orientação e checklist para procurar oportunidades"]}
 };
-const selectedPackage=professionPackages[key];
+
 const packagePanel=document.getElementById("pacote-area");
 if(selectedPackage){document.getElementById("package-title").textContent=selectedPackage.title;document.getElementById("package-description").textContent=selectedPackage.description;document.getElementById("package-price").textContent=selectedPackage.price;const list=document.getElementById("package-includes");selectedPackage.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.appendChild(li);});}
 else{packagePanel.style.display="none";}
 
-const params=new URLSearchParams(location.search);const key=params.get("area");const a=areas[key]||null;
+const params=new URLSearchParams(location.search);const key=params.get("area");const a=areas[key]||null;const selectedPackage=professionPackages[key];
 if(a){document.title=a.title+" | Saldo Positivo";document.getElementById("title").textContent=a.title;document.getElementById("intro").textContent=a.intro;document.getElementById("work").textContent=a.work;document.getElementById("search").textContent=a.search;for(const id of ["roles","skills","start"]){const ul=document.getElementById(id);a[id].forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});}}else{document.getElementById("title").textContent="Escolhe uma área profissional";document.getElementById("intro").textContent="Volta à página de Carreira & Oportunidades e seleciona uma das áreas disponíveis.";}
 </script></body></html>
