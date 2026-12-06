@@ -34,8 +34,10 @@ function cleanEmail(value: unknown): string {
 
 async function gumroadGet(resource: string, id: string, token: string) {
   const url = new URL(`https://api.gumroad.com/v2/${resource}/${encodeURIComponent(id)}`);
-  url.searchParams.set("access_token", token);
-  const response = await fetch(url, { method: "GET" });
+  const response = await fetch(url, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token}` },
+  });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data?.success !== true) {
     throw new Error(`Gumroad API verification failed for ${resource}.`);
@@ -135,6 +137,7 @@ Deno.serve(async (request: Request) => {
       "dispute",
       "dispute_won",
       "cancellation",
+      "subscription_updated",
       "subscription_ended",
       "subscription_restarted",
     ]);
@@ -235,16 +238,22 @@ Deno.serve(async (request: Request) => {
 
     let status: "active" | "expired" = "active";
     let cancelAtPeriodEnd = false;
-    if (resourceName === "subscription_ended") {
+    const subscriberStatus = String(subscriber.status ?? "").toLowerCase();
+    if (resourceName === "subscription_ended" ||
+        ["ended", "expired", "failed", "past_due"].includes(subscriberStatus)) {
       status = "expired";
-    } else if (resourceName === "cancellation") {
-      // A cancellation request does not immediately remove access; the paid period continues.
+    } else if (resourceName === "cancellation" ||
+               ["cancelled", "canceled"].includes(subscriberStatus)) {
+      // Gumroad membership cancellation keeps access through the paid period.
       cancelAtPeriodEnd = true;
-    } else if (resourceName === "subscription_restarted") {
+    } else if (resourceName === "subscription_restarted" ||
+               ["active", "alive"].includes(subscriberStatus)) {
       status = "active";
     }
 
-    const endedAt = typeof subscriber.ended_at === "string" ? subscriber.ended_at : null;
+    const endedAt = typeof subscriber.ended_at === "string"
+      ? subscriber.ended_at
+      : (typeof subscriber.cancelled_at === "string" ? subscriber.cancelled_at : null);
     await saveEntitlement(serviceKey, {
       purchaser_email: email,
       provider: "gumroad",
