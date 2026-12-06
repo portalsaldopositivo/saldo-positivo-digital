@@ -65,3 +65,18 @@ A função `admin-core` valida a sessão Supabase e o papel ativo no servidor. N
 3. Abrir `https://portalsaldopositivo.github.io/saldo-positivo-digital/admin/` e entrar com a conta administrativa já autorizada.
 
 O painel é de consulta nesta etapa. O módulo CV existente continua separado no seu fluxo de confirmação manual e não é substituído. O webhook Gumroad continua responsável por validar as compras diretamente com a API Gumroad.
+
+
+### Gestão de produtos por rascunhos
+
+A migração `supabase/migrations/20261206_admin_product_drafts.sql` cria uma área isolada para preparar produtos sem tocar no catálogo público. Executar essa migração no SQL Editor antes de utilizar o separador **Rascunhos**.
+
+Depois, publicar novamente a Edge Function `admin-core` com a versão atualizada de `supabase/functions/admin-core/index.ts`. Atualizar também o ficheiro `admin/index.html` no GitHub Pages.
+
+Fluxo:
+1. Owner ou manager cria/edita um rascunho.
+2. O rascunho pode ser submetido para aprovação.
+3. Apenas owner pode aprovar ou rejeitar.
+4. A aprovação não publica o produto: a publicação no catálogo continua a ser uma operação separada e não está incluída nesta fase.
+
+Os rascunhos não são apresentados aos clientes e não alteram os produtos existentes.
