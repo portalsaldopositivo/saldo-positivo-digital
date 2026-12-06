@@ -1,0 +1,8 @@
+[functions.create-cv-order]
+verify_jwt = false
+
+[functions.redeem-cv-code]
+verify_jwt = false
+
+[functions.cv-admin]
+verify_jwt = true
