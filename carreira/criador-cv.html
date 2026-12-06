@@ -35,6 +35,67 @@ main{padding:25px 0 55px}.layout{display:grid;grid-template-columns:minmax(0,1fr
 footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size:11px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:500px}}
 @media(max-width:500px){.panel{padding:15px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.paper{padding:23px 20px}.cv-head h1{font-size:22px}.top{align-items:flex-start}}
+/* Layouts premium com estruturas realmente diferentes */
+.paper.template-s4,.paper.template-f4{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 22px;
+  border-top:12px solid #183f35;padding-top:25px;
+}
+.paper.template-s4 .cv-head,.paper.template-f4 .cv-head{grid-column:1/-1}
+.paper.template-s4 #profileSection,.paper.template-s4 #experienceSection,
+.paper.template-f4 #profileSection,.paper.template-f4 #experienceSection{grid-column:1/-1}
+.paper.template-s4 .cv-section,.paper.template-f4 .cv-section{margin:9px 0;padding:8px 10px;background:#f7f8f4}
+.paper.template-s5,.paper.template-f5{
+  display:grid;grid-template-columns:34% 66%;gap:0 15px;
+  border-left:12px solid #b8cbbd;padding:25px;
+}
+.paper.template-s5 .cv-head,.paper.template-f5 .cv-head{grid-column:1/-1}
+.paper.template-s5 #profileSection,.paper.template-s5 #educationSection,
+.paper.template-s5 #coursesSection,.paper.template-f5 #profileSection,
+.paper.template-f5 #educationSection,.paper.template-f5 #coursesSection{
+  grid-column:1;background:#edf3ee;padding:10px;margin:5px 0
+}
+.paper.template-s5 #experienceSection,.paper.template-s5 #skillsSection,
+.paper.template-s5 #languagesSection,.paper.template-f5 #experienceSection,
+.paper.template-f5 #skillsSection,.paper.template-f5 #languagesSection{
+  grid-column:2;padding:10px;margin:5px 0
+}
+.paper.template-s6,.paper.template-f6{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 20px;
+  background:#f4f7f3;padding:27px;border-top:5px solid #0b6049
+}
+.paper.template-s6 .cv-head,.paper.template-f6 .cv-head{
+  grid-column:1/-1;text-align:center;background:#fff;padding:20px;border-bottom:2px solid #d8ad52
+}
+.paper.template-s6 .cv-section,.paper.template-f6 .cv-section{
+  background:#fff;padding:12px;margin:8px 0;border-bottom:2px solid #dce7df
+}
+.paper.template-s7,.paper.template-f7{padding:0 30px 30px;border:3px solid #d8ad52}
+.paper.template-s7 .cv-head,.paper.template-f7 .cv-head{
+  margin:0 -30px 18px;padding:30px;background:#073f32;border-bottom:5px solid #d8ad52
+}
+.paper.template-s7 .cv-head h1,.paper.template-f7 .cv-head h1{color:#fff!important;font-size:29px}
+.paper.template-s7 .cv-role,.paper.template-f7 .cv-role{color:#f0d18c}
+.paper.template-s7 .cv-contact,.paper.template-f7 .cv-contact{color:#e5eee8}
+.paper.template-s7 .cv-section,.paper.template-f7 .cv-section{padding:4px 0}
+@media(max-width:600px){
+ .paper.template-s4,.paper.template-f4,.paper.template-s5,.paper.template-f5,
+ .paper.template-s6,.paper.template-f6{grid-template-columns:1fr}
+ .paper.template-s4 .cv-head,.paper.template-f4 .cv-head,
+ .paper.template-s5 .cv-head,.paper.template-f5 .cv-head,
+ .paper.template-s6 .cv-head,.paper.template-f6 .cv-head,
+ .paper.template-s5 .cv-section,.paper.template-f5 .cv-section{grid-column:1}
+}
+@media print{
+ .paper.template-s4,.paper.template-f4,.paper.template-s5,.paper.template-f5,
+ .paper.template-s6,.paper.template-f6{display:grid!important}
+ .paper.template-s4,.paper.template-f4{grid-template-columns:1fr 1fr!important}
+ .paper.template-s5,.paper.template-f5{grid-template-columns:34% 66%!important}
+ .paper.template-s6,.paper.template-f6{grid-template-columns:1fr 1fr!important}
+ .paper.template-s7 .cv-head,.paper.template-f7 .cv-head{
+   background:#073f32!important;-webkit-print-color-adjust:exact;print-color-adjust:exact
+ }
+ .paper.template-s7 .cv-head h1,.paper.template-f7 .cv-head h1{color:#fff!important}
+}
 @media print{html,body{background:#fff!important;margin:0!important;padding:0!important}body *{visibility:hidden!important}#cv,#cv *{visibility:visible!important}#cv{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:12mm 14mm!important;border:0!important;box-shadow:none!important;min-height:0!important;color:#111!important}.cv-head h1,.cv-section h3{color:#073f32!important}.cv-section p,.cv-contact{color:#222!important}@page{size:A4;margin:0}footer,.preview-head,.foot,.no-print{display:none!important}}
 </style>
 </head>
@@ -86,6 +147,7 @@ footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size
 const fields=['name','role','email','phone','location','profile','experience','education','skills','courses','languages'];
 const labels={professional:{profile:'Perfil profissional',experience:'Experiência profissional',profileHint:'Escreve um resumo verdadeiro e direto, de 3 a 5 linhas.',experienceHint:'Se não tiveres experiência formal, podes incluir atividades relevantes e reais.',profilePlaceholder:'Resume a tua experiência, pontos fortes e objetivo profissional.',experiencePlaceholder:'Cargo — Empresa/organização — período\\nPrincipais tarefas e resultados.'},first:{profile:'Objetivo profissional',experience:'Experiências e atividades relevantes',profileHint:'Indica a área em que procuras começar e o que podes oferecer.',experienceHint:'Podes incluir projetos escolares, voluntariado, ajuda em negócio familiar ou outras responsabilidades reais.',profilePlaceholder:'Ex.: Procuro uma oportunidade para iniciar a minha carreira na área de...',experiencePlaceholder:'Atividade ou projeto — organização — período\\nO que fizeste e que competências desenvolveste.'}};
 let mode='professional';
+const initialCategory=new URLSearchParams(window.location.search).get('categoria');
 const $=id=>document.getElementById(id);
 function value(id){return $(id).value.trim()}
 function put(id,text,placeholder){$(id).textContent=text||placeholder}
@@ -137,7 +199,7 @@ return;
 window.print();
 });
 $('clearBtn').addEventListener('click',()=>{if(!confirm('Queres apagar todos os dados preenchidos?'))return;fields.forEach(id=>$(id).value='');setMode('professional');update();});
-$('year').textContent=new Date().getFullYear();fillTemplateOptions();update();
+$('year').textContent=new Date().getFullYear();setMode(initialCategory==='primeiro'?'first':'professional');
 })();
 </script>
 </body></html>
