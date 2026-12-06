@@ -50,3 +50,18 @@ Documentação oficial:
 - Auth: https://supabase.com/docs/guides/auth
 - Segurança/RLS: https://supabase.com/docs/guides/database/secure-data
 - Edge Functions: https://supabase.com/docs/guides/functions
+
+
+## Núcleo administrativo unificado
+
+A migração `supabase/migrations/20261206_admin_core.sql` cria a autorização administrativa central e o registo de auditoria, sem apagar nem substituir as tabelas CV, encomendas, produtos, subscrições ou direitos Gumroad existentes. Os utilizadores já autorizados em `cv_admins` são copiados como administradores principais.
+
+A função `admin-core` valida a sessão Supabase e o papel ativo no servidor. Nesta primeira entrega disponibiliza consultas protegidas para o resumo, encomendas, produtos, serviços, subscrições, encomendas CV e auditoria. Não permite confirmar pagamentos, emitir reembolsos, movimentar dinheiro, alterar dados bancários ou publicar/apagar produtos.
+
+### Ativação
+
+1. No SQL Editor do projeto, executar uma vez o ficheiro `supabase/migrations/20261206_admin_core.sql`.
+2. Publicar a Edge Function `admin-core` no Supabase com verificação JWT ativada.
+3. Abrir `https://portalsaldopositivo.github.io/saldo-positivo-digital/admin/` e entrar com a conta administrativa já autorizada.
+
+O painel é de consulta nesta etapa. O módulo CV existente continua separado no seu fluxo de confirmação manual e não é substituído. O webhook Gumroad continua responsável por validar as compras diretamente com a API Gumroad.
