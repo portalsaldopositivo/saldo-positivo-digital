@@ -15,7 +15,23 @@ main{padding:25px 0 55px}.layout{display:grid;grid-template-columns:minmax(0,1fr
 .switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 18px}.switch button{border:1px solid var(--line);border-radius:10px;padding:12px 9px;background:#f7f8f4;color:var(--g);font-weight:800;cursor:pointer}.switch button.active{background:var(--g);color:#fff;border-color:var(--g)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:800;color:#42574d}input,textarea{width:100%;border:1px solid #d9e1da;border-radius:9px;padding:10px 11px;font:13px Arial;color:var(--ink);background:#fff;outline:none}input:focus,textarea:focus{border-color:var(--g2);box-shadow:0 0 0 3px #0b604915}textarea{min-height:82px;resize:vertical}.hint{font-size:10px;color:#7b8981}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:24px;padding:11px 16px;font-size:12px;font-weight:900;cursor:pointer;background:var(--gold);color:var(--g)}.btn.secondary{background:#edf3ee;color:var(--g);border:1px solid #d8e5da}.privacy{font-size:10px;color:#6b786f;margin-top:13px;background:#f5f7f2;padding:10px;border-radius:8px}
-.preview-wrap{position:sticky;top:15px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.preview-head h2{font-size:18px;color:var(--g);margin:0}.paper{background:#fff;min-height:690px;border:1px solid #e2e5df;box-shadow:0 8px 28px #183d2b12;padding:32px 34px;color:#26382f}.cv-head{border-bottom:3px solid var(--gold);padding-bottom:16px;margin-bottom:18px}.cv-head h1{font-size:25px;line-height:1.1;margin:0 0 6px;color:var(--g);overflow-wrap:anywhere}.cv-role{font-size:12px;color:#9a742b;font-weight:800;text-transform:uppercase;letter-spacing:1px}.cv-contact{font-size:10px;color:#627168;margin-top:9px;overflow-wrap:anywhere}.cv-section{margin:16px 0}.cv-section h3{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--g);border-bottom:1px solid #dfe7df;padding-bottom:5px;margin:0 0 7px}.cv-section p{font-size:11px;white-space:pre-line;margin:0;color:#405248;overflow-wrap:anywhere}.cv-section.empty{display:none}.paper.template-moderno{border-top:9px solid var(--g2);padding-top:27px}.paper.template-moderno .cv-head{border-bottom:1px solid var(--g);padding-bottom:20px}.paper.template-moderno .cv-head h1{letter-spacing:.3px}.paper.template-moderno .cv-section h3{border-bottom:0;background:#edf3ee;padding:5px 7px}.paper.template-primeiro{border-left:8px solid var(--gold)}.paper.template-primeiro .cv-head{border-bottom:2px solid var(--g2)}.paper.template-primeiro .cv-role{color:var(--g2)}.foot{font-size:10px;color:#7b8981;margin-top:12px}
+.preview-wrap{position:sticky;top:15px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.preview-head h2{font-size:18px;color:var(--g);margin:0}.paper{background:#fff;min-height:690px;border:1px solid #e2e5df;box-shadow:0 8px 28px #183d2b12;padding:32px 34px;color:#26382f}.cv-head{border-bottom:3px solid var(--gold);padding-bottom:16px;margin-bottom:18px}.cv-head h1{font-size:25px;line-height:1.1;margin:0 0 6px;color:var(--g);overflow-wrap:anywhere}.cv-role{font-size:12px;color:#9a742b;font-weight:800;text-transform:uppercase;letter-spacing:1px}.cv-contact{font-size:10px;color:#627168;margin-top:9px;overflow-wrap:anywhere}.cv-section{margin:16px 0}.cv-section h3{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--g);border-bottom:1px solid #dfe7df;padding-bottom:5px;margin:0 0 7px}.cv-section p{font-size:11px;white-space:pre-line;margin:0;color:#405248;overflow-wrap:anywhere}.cv-section.empty{display:none}/* 14 modelos: 7 para CV simples e 7 para primeiro emprego */
+.paper[class*="template-"]{transition:all .2s ease}
+.paper.template-s1{border-top:7px solid #0b6049}.paper.template-s1 .cv-head{border-bottom:2px solid #0b6049}
+.paper.template-s2{border-left:9px solid #d8ad52}.paper.template-s2 .cv-head{background:#fbf7eb;padding:15px;border-radius:8px}
+.paper.template-s3{border-top:3px double #0b6049;border-bottom:3px double #0b6049}.paper.template-s3 .cv-head{text-align:center}
+.paper.template-s4{border-top:12px solid #183f35}.paper.template-s4 .cv-head{border-bottom:1px solid #183f35}.paper.template-s4 .cv-section h3{color:#9a742b}
+.paper.template-s5{border-left:13px solid #b8cbbd}.paper.template-s5 .cv-head h1{font-size:29px}.paper.template-s5 .cv-section h3{background:#edf3ee;padding:6px}
+.paper.template-s6{background:linear-gradient(180deg,#f4f7f3 0 120px,#fff 120px)}.paper.template-s6 .cv-head{border-bottom:2px solid #d8ad52}
+.paper.template-s7{border:3px solid #d8ad52}.paper.template-s7 .cv-head{padding:12px;border-bottom:2px solid #073f32}
+.paper.template-f1{border-top:8px solid #d8ad52}.paper.template-f1 .cv-head{border-bottom:2px solid #d8ad52}
+.paper.template-f2{border-left:9px solid #0b6049}.paper.template-f2 .cv-role{display:inline-block;background:#edf3ee;padding:5px 8px;border-radius:5px}
+.paper.template-f3{border-top:3px double #0b6049}.paper.template-f3 .cv-head{text-align:center}.paper.template-f3 .cv-section h3{border-bottom:2px solid #d8ad52}
+.paper.template-f4{background:linear-gradient(180deg,#edf3ee 0 145px,#fff 145px)}.paper.template-f4 .cv-head{padding:12px;border-bottom:1px solid #0b6049}
+.paper.template-f5{border-left:13px solid #d8ad52}.paper.template-f5 .cv-section h3{background:#fbf7eb;padding:6px}
+.paper.template-f6{border:1px solid #0b6049;box-shadow:inset 0 0 0 6px #edf3ee}.paper.template-f6 .cv-head{padding:12px}
+.paper.template-f7{border-top:10px solid #073f32;border-radius:0}.paper.template-f7 .cv-head h1{letter-spacing:1px}
+.foot{font-size:10px;color:#7b8981;margin-top:12px}
 footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size:11px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:500px}}
 @media(max-width:500px){.panel{padding:15px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.paper{padding:23px 20px}.cv-head h1{font-size:22px}.top{align-items:flex-start}}
@@ -24,12 +40,17 @@ footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size
 </head>
 <body>
 <header class="no-print"><div class="wrap top"><a class="brand" href="../index.html">SALDO POSITIVO<small>CARREIRA & OPORTUNIDADES</small></a><a class="back" href="index.html">← Voltar à Carreira</a></div></header>
-<section class="hero no-print"><div class="wrap"><div class="eyebrow">Ferramenta gratuita</div><h1>Cria o teu currículo</h1><p>Escolhe o modelo, preenche os teus dados e acompanha a pré-visualização. No fim, usa a opção de imprimir e escolhe “Guardar como PDF”.</p></div></section>
+<section class="hero no-print"><div class="wrap"><div class="eyebrow">Modelos gratuitos e premium</div><h1>Cria o teu currículo</h1><p>Escolhe entre CV Simples (Clássico + Moderno) ou CV Primeiro Emprego. Cada categoria tem 7 designs: 3 gratuitos e 4 premium, que podem ser pré-visualizados antes da compra.</p></div></section>
 <main><div class="wrap layout">
 <section class="panel form-panel no-print">
 <h2>1. Preenche os teus dados</h2><p class="intro">Podes alterar os campos sempre que quiseres. Os dados são usados apenas nesta página.</p>
 <div class="switch" role="group" aria-label="Conteúdo do currículo"><button type="button" id="proBtn" class="active" aria-pressed="true">CV profissional</button><button type="button" id="firstBtn" aria-pressed="false">Primeiro emprego</button></div>
-<div class="field full" style="margin-bottom:15px"><label for="templateSelect">Escolhe um dos 3 modelos gratuitos</label><select id="templateSelect" style="width:100%;border:1px solid #d9e1da;border-radius:9px;padding:11px;background:white;color:var(--ink);font-weight:700"><option value="classico">1 · Simples Clássico</option><option value="moderno">2 · Simples Moderno</option><option value="primeiro">3 · Primeiro Emprego</option></select><span class="hint">Os três modelos gratuitos permitem preencher e guardar o CV em PDF.</span></div>
+<div class="field full" style="margin-bottom:15px">
+<label for="templateSelect">Escolhe o design do teu CV</label>
+<select id="templateSelect" style="width:100%;border:1px solid #d9e1da;border-radius:9px;padding:11px;background:white;color:var(--ink);font-weight:700"></select>
+<span class="hint" id="templateHint">Cada categoria tem 7 designs diferentes: 3 gratuitos e 4 premium para pré-visualizar.</span>
+<div class="privacy" id="priceInfo">CV Simples Clássico + Moderno: 3 designs gratuitos. Os outros 4 custam 700 Kz para descarregar em PDF ou imprimir.</div>
+</div>
 <div class="grid">
 <div class="field full"><label for="name">Nome completo *</label><input id="name" placeholder="Ex.: Ana Manuel" autocomplete="name"></div>
 <div class="field full"><label for="role">Cargo ou área pretendida</label><input id="role" placeholder="Ex.: Assistente administrativa"></div>
@@ -74,12 +95,26 @@ const contact=[value('email'),value('phone'),value('location')].filter(Boolean).
 const map=[['profile','outProfile','profileSection','Escreve um breve resumo.'],['experience','outExperience','experienceSection','Descreve as tuas experiências ou atividades.'],['education','outEducation','educationSection','Indica a tua formação.'],['skills','outSkills','skillsSection','Indica as tuas competências.'],['courses','outCourses','coursesSection','Indica as formações complementares.'],['languages','outLanguages','languagesSection','Indica os idiomas.']];
 map.forEach(([input,out,section,empty])=>{put(out,value(input),empty);$(section).classList.toggle('empty',!value(input));});
 }
-function setTemplate(next){
-const paper=$('cv');
-paper.classList.remove('template-classico','template-moderno','template-primeiro');
-paper.classList.add('template-'+next);
+const templateNames={
+professional:['01 · Clássico Essencial · GRÁTIS','02 · Moderno Limpo · GRÁTIS','03 · Clássico Elegante · GRÁTIS','04 · Executivo · 700 Kz','05 · Faixa Lateral · 700 Kz','06 · Contemporâneo · 700 Kz','07 · Premium Elegante · 700 Kz'],
+first:['01 · Primeiro Passo · GRÁTIS','02 · Jovem Moderno · GRÁTIS','03 · Formação em Destaque · GRÁTIS','04 · Primeiro Emprego Executivo · 500 Kz','05 · Competências em Destaque · 500 Kz','06 · Perfil Jovem · 500 Kz','07 · Entrada Profissional · 500 Kz']
+};
+function selectedIndex(){return Number($('templateSelect').value||0)}
+function setTemplate(index){
+const paper=$('cv'),prefix=mode==='first'?'f':'s';
+[...paper.classList].filter(x=>/^template-/.test(x)).forEach(x=>paper.classList.remove(x));
+paper.classList.add('template-'+prefix+(index+1));
 }
-$('templateSelect').addEventListener('change',e=>setTemplate(e.target.value));
+function fillTemplateOptions(){
+const select=$('templateSelect'),names=templateNames[mode];
+select.innerHTML=names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
+select.value='0';
+$('priceInfo').textContent=mode==='first'
+?'CV Primeiro Emprego: 3 designs gratuitos. Os outros 4 custam 500 Kz para descarregar em PDF ou imprimir.'
+:'CV Simples Clássico + Moderno: 3 designs gratuitos. Os outros 4 custam 700 Kz para descarregar em PDF ou imprimir.';
+setTemplate(0);
+}
+$('templateSelect').addEventListener('change',e=>setTemplate(Number(e.target.value)));
 function setMode(next){
 mode=next;const first=mode==='first';
 $('proBtn').classList.toggle('active',!first);$('firstBtn').classList.toggle('active',first);
@@ -87,13 +122,22 @@ $('proBtn').setAttribute('aria-pressed',String(!first));$('firstBtn').setAttribu
 $('profileLabel').textContent=labels[mode].profile;$('experienceLabel').textContent=labels[mode].experience;
 $('outProfileTitle').textContent=labels[mode].profile;$('outExperienceTitle').textContent=labels[mode].experience;
 $('profileHint').textContent=labels[mode].profileHint;$('experienceHint').textContent=labels[mode].experienceHint;
-$('profile').placeholder=labels[mode].profilePlaceholder;$('experience').placeholder=labels[mode].experiencePlaceholder;update();
+$('profile').placeholder=labels[mode].profilePlaceholder;$('experience').placeholder=labels[mode].experiencePlaceholder;
+fillTemplateOptions();update();
 }
 fields.forEach(id=>$(id).addEventListener('input',update));
 $('proBtn').addEventListener('click',()=>setMode('professional'));$('firstBtn').addEventListener('click',()=>setMode('first'));
-$('printBtn').addEventListener('click',()=>{if(!value('name')){alert('Preenche o teu nome antes de guardar o currículo.');$('name').focus();return;}window.print();});
+$('printBtn').addEventListener('click',()=>{
+if(!value('name')){alert('Preenche o teu nome antes de guardar o currículo.');$('name').focus();return;}
+if(selectedIndex()>=3){
+const price=mode==='first'?'500 Kz':'700 Kz';
+alert('Este design é premium. O preço é '+price+' para descarregar em PDF ou imprimir. A compra online ainda está a ser preparada; nenhum pagamento será solicitado nesta fase.');
+return;
+}
+window.print();
+});
 $('clearBtn').addEventListener('click',()=>{if(!confirm('Queres apagar todos os dados preenchidos?'))return;fields.forEach(id=>$(id).value='');setMode('professional');update();});
-$('year').textContent=new Date().getFullYear();setTemplate('classico');update();
+$('year').textContent=new Date().getFullYear();fillTemplateOptions();update();
 })();
 </script>
 </body></html>
