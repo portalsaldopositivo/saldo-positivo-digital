@@ -236,7 +236,12 @@ $('printBtn').addEventListener('click',()=>{
 if(!value('name')){alert('Preenche o teu nome antes de guardar o currículo.');$('name').focus();return;}
 if(selectedIndex()>=3){
 const price=mode==='first'?'500 Kz':'700 Kz';
-alert('Este design é premium. O preço é '+price+' para descarregar em PDF ou imprimir. A compra online ainda está a ser preparada; nenhum pagamento será solicitado nesta fase.');
+const category=mode==='first'?'CV Primeiro Emprego':'CV Profissional';
+const design=$('templateSelect').selectedOptions[0].textContent;
+const message='Olá! Quero adquirir o modelo premium '+design+' ('+category+'), no valor de '+price+'. Gostaria de receber as instruções de pagamento por transferência em Angola. Ainda não efetuei qualquer pagamento.';
+const wa='https://wa.me/244963941686?text='+encodeURIComponent(message);
+const choice=confirm('Modelo premium: '+design+'\\nPreço: '+price+'\\n\\nQueres contactar o Saldo Positivo pelo WhatsApp para receber as instruções de compra?');
+if(choice){window.open(wa,'_blank','noopener');}
 return;
 }
 window.print();
