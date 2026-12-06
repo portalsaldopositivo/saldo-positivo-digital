@@ -184,7 +184,9 @@ Deno.serve(async (request: Request) => {
       let status: "active" | "refunded" | "disputed" = "active";
       if (bool(sale.refunded) || bool(sale.partially_refunded)) {
         status = "refunded";
-      } else if (bool(sale.chargedback) || (bool(sale.disputed) && !bool(sale.dispute_won))) {
+      } else if (resourceName === "dispute_won" || bool(sale.dispute_won)) {
+        status = "active";
+      } else if (bool(sale.chargedback) || bool(sale.disputed)) {
         status = "disputed";
       }
 
