@@ -167,6 +167,11 @@ footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size
 <div class="field full"><label for="courses">Formações e certificados complementares</label><textarea id="courses" placeholder="Nome da formação — instituição — ano. Inclui apenas formações concluídas ou identifica as que estão em curso."></textarea></div>
 <div class="field full"><label for="languages">Idiomas</label><textarea id="languages" placeholder="Ex.: Português — fluente; Inglês — básico"></textarea></div>
 </div>
+<div class="field full" style="margin-top:14px;padding:13px;background:#f4f7f2;border-radius:10px">
+<label for="deliveryCode">Já pagaste? Introduz o teu código de entrega</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="deliveryCode" placeholder="ENT-XXXXXXXX" style="flex:1;min-width:170px"><button type="button" class="btn secondary" id="redeemBtn">Validar código</button></div>
+<span class="hint" id="unlockStatus">O código recebido após confirmação do pagamento libera apenas o modelo comprado.</span>
+</div>
 <div class="actions"><button class="btn" type="button" id="printBtn">Guardar / imprimir PDF</button><button class="btn secondary" type="button" id="clearBtn">Limpar formulário</button></div>
 <div class="privacy">Privacidade: não introduzas números de documentos, morada completa, dados bancários ou outras informações sensíveis. O formulário não envia os teus dados para o portal nem os guarda num servidor.</div>
 </section>
@@ -190,6 +195,7 @@ footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size
 const fields=['name','role','email','phone','location','link','profile','experience','activities','education','skills','courses','languages'];
 const labels={professional:{profile:'Perfil profissional',experience:'Experiência profissional',profileHint:'Escreve um resumo verdadeiro e direto, de 3 a 5 linhas.',experienceHint:'Organiza da experiência mais recente para a mais antiga. Indica função, organização, período e 2–4 tarefas ou resultados concretos.',profilePlaceholder:'Resume a tua experiência, pontos fortes e objetivo profissional.',experiencePlaceholder:'Função — Empresa/organização — mês/ano a mês/ano\\n• Responsabilidade ou tarefa relevante\\n• Resultado concreto, se possível com números.'},first:{profile:'Objetivo profissional',experience:'Experiências e atividades relevantes',profileHint:'Indica a área em que procuras começar e o que podes oferecer.',experienceHint:'Se ainda não trabalhaste, deixa este campo vazio e usa a secção de projetos e atividades. Não inventes experiência.',profilePlaceholder:'Ex.: Procuro uma oportunidade para iniciar a minha carreira na área de...',experiencePlaceholder:'Função ou atividade — organização — período\\nResponsabilidades reais e competências desenvolvidas.'}};
 let mode='professional';
+let unlockedTemplate=null;
 const initialCategory=new URLSearchParams(window.location.search).get('categoria');
 const $=id=>document.getElementById(id);
 function value(id){return $(id).value.trim()}
@@ -214,6 +220,7 @@ function fillTemplateOptions(){
 const select=$('templateSelect'),names=templateNames[mode];
 select.innerHTML=names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
 select.value='0';
+if(unlockedTemplate && unlockedTemplate.category===mode){select.value=String(unlockedTemplate.index);select.disabled=true;}else{select.disabled=false;}
 $('priceInfo').textContent=mode==='first'
 ?'CV Primeiro Emprego: 3 designs gratuitos. Os outros 4 custam 500 Kz para descarregar em PDF ou imprimir.'
 :'CV Profissional: 3 designs gratuitos. Os outros 4 custam 700 Kz para descarregar em PDF ou imprimir.';
@@ -234,17 +241,48 @@ fields.forEach(id=>$(id).addEventListener('input',update));
 $('proBtn').addEventListener('click',()=>setMode('professional'));$('firstBtn').addEventListener('click',()=>setMode('first'));
 $('printBtn').addEventListener('click',()=>{
 if(!value('name')){alert('Preenche o teu nome antes de guardar o currículo.');$('name').focus();return;}
-if(selectedIndex()>=3){
+if(selectedIndex()>=3 && !(unlockedTemplate && unlockedTemplate.category===mode && unlockedTemplate.index===selectedIndex())){
 const price=mode==='first'?'500 Kz':'700 Kz';
 const category=mode==='first'?'CV Primeiro Emprego':'CV Profissional';
 const design=$('templateSelect').selectedOptions[0].textContent;
-const message='Olá! Quero adquirir o modelo premium '+design+' ('+category+'), no valor de '+price+'. Gostaria de receber as instruções de pagamento por transferência em Angola. Ainda não efetuei qualquer pagamento.';
-const wa='https://wa.me/244963941686?text='+encodeURIComponent(message);
-const choice=confirm('Modelo premium: '+design+'\\nPreço: '+price+'\\n\\nQueres contactar o Saldo Positivo pelo WhatsApp para receber as instruções de compra?');
-if(choice){window.open(wa,'_blank','noopener');}
+const templateCode=mode+'-'+String(selectedIndex()+1).padStart(2,'0');
+const phone=prompt('Indica o teu número WhatsApp com indicativo do país (ex.: 2449XXXXXXXX), para associarmos a encomenda. Não é o telefone que aparece no currículo.');
+if(!phone)return;
+const btn=$('printBtn');btn.disabled=true;btn.textContent='A registar encomenda…';
+try{
+const response=await fetch('https://sngotvozjhmhorwvilfp.supabase.co/functions/v1/create-cv-order',{
+method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_mgRhsaFPmzWdjK35jPPbvA_Ev2crm0M'},
+body:JSON.stringify({template_code:templateCode,customer_whatsapp:phone})
+});
+const result=await response.json();
+if(!response.ok)throw new Error(result.error||'Não foi possível criar a encomenda.');
+const message='Olá! Registei uma encomenda no Saldo Positivo.\\nCódigo: '+result.order.order_code+'\\nModelo: '+result.order.template_name+'\\nValor: '+result.order.price_aoa+' Kz\\nAguardo as instruções de pagamento. Ainda não efetuei a transferência.';
+window.open('https://wa.me/'+phone.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(message),'_blank','noopener');
+alert('Encomenda criada com sucesso. Guarda este código: '+result.order.order_code+'. Envia a mensagem pelo WhatsApp para receberes as instruções.');
+}catch(error){alert(error.message||'Erro ao registar encomenda.');}
+finally{btn.disabled=false;btn.textContent='Guardar / imprimir PDF';}
 return;
 }
 window.print();
+});
+$('redeemBtn').addEventListener('click',async()=>{
+const code=$('deliveryCode').value.trim().toUpperCase();
+if(!code){$('unlockStatus').textContent='Introduz o código recebido após confirmação do pagamento.';return;}
+const btn=$('redeemBtn');btn.disabled=true;btn.textContent='A validar…';
+try{
+const response=await fetch('https://sngotvozjhmhorwvilfp.supabase.co/functions/v1/redeem-cv-code',{
+method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_mgRhsaFPmzWdjK35jPPbvA_Ev2crm0M'},
+body:JSON.stringify({delivery_code:code})
+});
+const result=await response.json();if(!response.ok)throw new Error(result.error||'Código inválido.');
+const prefix=result.template.category==='first'?'first':'professional';
+const index=Number(result.template.template_code.split('-').pop())-1;
+unlockedTemplate={category:prefix,index};
+setMode(prefix);$('templateSelect').value=String(index);$('templateSelect').disabled=true;setTemplate(index);
+$('unlockStatus').textContent='Código validado. O modelo '+result.template.template_name+' está liberado neste dispositivo. Podes guardar/imprimir em PDF.';
+$('unlockStatus').style.color='#176345';
+}catch(error){$('unlockStatus').textContent=error.message||'Não foi possível validar o código.';$('unlockStatus').style.color='#a23d2f';}
+finally{btn.disabled=false;btn.textContent='Validar código';}
 });
 $('clearBtn').addEventListener('click',()=>{if(!confirm('Queres apagar todos os dados preenchidos?'))return;fields.forEach(id=>$(id).value='');setMode('professional');update();});
 $('year').textContent=new Date().getFullYear();setMode(initialCategory==='primeiro'?'first':'professional');
