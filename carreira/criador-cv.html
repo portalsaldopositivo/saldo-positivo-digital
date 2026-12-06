@@ -103,6 +103,40 @@ footer{background:#062e25;color:#dce8e1;text-align:center;padding:18px;font-size
  .paper.template-s7 .cv-head h1,.paper.template-f7 .cv-head h1{color:#fff!important}
 }
 @media print{html,body{background:#fff!important;margin:0!important;padding:0!important}body *{visibility:hidden!important}#cv,#cv *{visibility:visible!important}#cv{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:12mm 14mm!important;border:0!important;box-shadow:none!important;min-height:0!important;color:#111!important}.cv-head h1,.cv-section h3{color:#073f32!important}.cv-section p,.cv-contact{color:#222!important}@page{size:A4;margin:0}footer,.preview-head,.foot,.no-print{display:none!important}}
+
+/* Refinamento final: hierarquia tipográfica, espaçamento e impressão profissional */
+.paper{
+  color:#26382f;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:10.5pt;
+  line-height:1.48;
+  letter-spacing:.05px;
+  overflow-wrap:anywhere;
+}
+.paper .cv-head{padding-bottom:17px;margin-bottom:19px}
+.paper .cv-head h1{font-size:27px;letter-spacing:-.45px;line-height:1.12}
+.paper .cv-role{font-size:9px;letter-spacing:1.15px;margin-top:5px}
+.paper .cv-contact{font-size:9px;line-height:1.65;margin-top:10px}
+.paper .cv-section{margin:13px 0 15px;min-width:0}
+.paper .cv-section h3{font-size:9px;letter-spacing:1.05px;line-height:1.3;margin-bottom:7px}
+.paper .cv-section p{font-size:9.5px;line-height:1.55;color:#405248}
+.paper.template-s4 .cv-section,.paper.template-f4 .cv-section,
+.paper.template-s5 .cv-section,.paper.template-f5 .cv-section,
+.paper.template-s6 .cv-section,.paper.template-f6 .cv-section{border-radius:5px}
+.paper.template-s4 .cv-section p,.paper.template-f4 .cv-section p,
+.paper.template-s5 .cv-section p,.paper.template-f5 .cv-section p,
+.paper.template-s6 .cv-section p,.paper.template-f6 .cv-section p{font-size:9px}
+.paper.template-s7 .cv-section h3,.paper.template-f7 .cv-section h3{
+  border-bottom:1px solid #dfe7df;padding-bottom:5px
+}
+@media print{
+  .paper{min-height:0!important;height:auto!important;width:100%!important}
+  .paper .cv-head,.paper .cv-section{break-inside:avoid-page;page-break-inside:avoid}
+  .paper .cv-section p{white-space:pre-line}
+  .paper.template-s5,.paper.template-f5{grid-template-columns:34% 66%!important}
+  .paper.template-s4,.paper.template-f4,.paper.template-s6,.paper.template-f6{grid-template-columns:1fr 1fr!important}
+}
+
 </style>
 </head>
 <body>
