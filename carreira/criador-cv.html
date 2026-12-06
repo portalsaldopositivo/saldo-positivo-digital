@@ -239,7 +239,7 @@ fillTemplateOptions();update();
 }
 fields.forEach(id=>$(id).addEventListener('input',update));
 $('proBtn').addEventListener('click',()=>setMode('professional'));$('firstBtn').addEventListener('click',()=>setMode('first'));
-$('printBtn').addEventListener('click',()=>{
+$('printBtn').addEventListener('click',async()=>{
 if(!value('name')){alert('Preenche o teu nome antes de guardar o currículo.');$('name').focus();return;}
 if(selectedIndex()>=3 && !(unlockedTemplate && unlockedTemplate.category===mode && unlockedTemplate.index===selectedIndex())){
 const price=mode==='first'?'500 Kz':'700 Kz';
