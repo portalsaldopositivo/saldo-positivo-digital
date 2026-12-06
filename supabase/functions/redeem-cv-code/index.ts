@@ -11,10 +11,11 @@ Deno.serve(async req=>{
   const {data:order,error}=await db.from("cv_orders").select("id,template_code,template_name,category,status").eq("delivery_code",code).maybeSingle();
   if(error)throw error;
   if(!order)return json({error:"Código não encontrado. Confirma se foi copiado corretamente."},404);
-  if(order.status!=="paid")return json({error:order.status==="delivered"?"Este código já foi utilizado. Contacta o atendimento se precisares de ajuda.":"Este código ainda não está liberado. Aguarda a confirmação do pagamento."},409);
-  const {data:updated,error:updateError}=await db.from("cv_orders").update({status:"delivered",delivered_at:new Date().toISOString()}).eq("id",order.id).eq("status","paid").select("id").maybeSingle();
-  if(updateError)throw updateError;
-  if(!updated)return json({error:"Este código já foi utilizado."},409);
+  if(!["paid","delivered"].includes(order.status))return json({error:"Este código ainda não está liberado. Aguarda a confirmação do pagamento."},409);
+  if(order.status==="paid"){
+   const {error:updateError}=await db.from("cv_orders").update({status:"delivered",delivered_at:new Date().toISOString()}).eq("id",order.id).eq("status","paid");
+   if(updateError)throw updateError;
+  }
   return json({template:{template_code:order.template_code,template_name:order.template_name,category:order.category},message:"Código aceite. O modelo foi liberado e a entrega registada."});
  }catch(e){console.error(e);return json({error:"Não foi possível validar o código neste momento."},500);}
 });
